@@ -15,7 +15,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icono-180.png" />
     <!--
-      Web de Boira. El botón Jugar lleva al juego, que está en el VPS (ver README.md).
+      Web de Boira (boiragame.com y boiravic.cat). El botón Jugar lleva al juego, en game. del mismo dominio (ver README.md).
       Logo, fondo e icono copiados del repositorio del juego; colores de su sistema de diseño.
     -->
     <style>
@@ -169,7 +169,7 @@
         <img class="logo" src="/logo.svg" alt="Boira · Vic" width="484" height="348" />
       </h1>
       <p class="lema" data-text="lema">La nit de la Candelera, a Vic van callar les campanes.</p>
-      <a class="jugar" href="http://31.70.89.40" data-text="jugar">Jugar</a>
+      <a class="jugar" href="https://game.boiragame.com" data-text="jugar">Jugar</a>
       <p class="detalle" data-text="detalle">
         Un joc d'acció curt per al navegador del mòbil, ambientat al nucli antic de Vic. Gratuït i
         sense instal·lar res. Millor amb el mòbil en horitzontal.
@@ -230,6 +230,14 @@
           localStorage.setItem('boira.web.idioma', idioma);
         } catch {}
       }
+
+      // El juego está en game. del mismo dominio: boiragame.com lleva a game.boiragame.com y
+      // boiravic.cat a game.boiravic.cat. Desde otra dirección (la provisional de Deploy Now, la IP),
+      // el botón lleva a la IP del VPS.
+      const dominio = location.hostname.replace(/^www\./, '');
+      document.querySelector('.jugar').href = /^(boiragame\.com|boiravic\.cat)$/.test(dominio)
+        ? `https://game.${dominio}`
+        : 'http://31.70.89.40';
 
       for (const b of document.querySelectorAll('[data-idioma]')) {
         b.addEventListener('click', () => ponerIdioma(b.dataset.idioma));
