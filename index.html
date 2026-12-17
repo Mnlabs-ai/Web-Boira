@@ -1,240 +1,241 @@
 <!doctype html>
-<html lang="ca">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Boira · Vic</title>
     <meta
       name="description"
-      content="Boira, un joc d'acció curt per al navegador del mòbil, ambientat al nucli antic de Vic."
+      content="Boira, un juego de acción de 90 minutos para el navegador del móvil, en la Vic real, calle a calle. Un proyecto de MnLabs."
     />
     <meta name="theme-color" content="#0d0e10" />
+    <link rel="canonical" href="https://boiravic.cat/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://boiravic.cat/" />
     <meta property="og:title" content="Boira · Vic" />
-    <meta property="og:description" content="La nit de la Candelera, a Vic van callar les campanes." />
-    <meta property="og:image" content="/fondo.webp" />
+    <meta property="og:description" content="La noche de la Candelera, en Vic callaron las campanas." />
+    <meta property="og:image" content="https://boiravic.cat/fondo.webp" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icono-180.png" />
+    <link rel="stylesheet" href="/estilos.css" />
+    <link rel="modulepreload" href="/vendor/three.js" />
+    <link rel="preload" href="/datos/vic.json" as="fetch" crossorigin />
     <!--
-      Web de Boira. El botón Jugar lleva al juego, que está en el VPS (ver README.md).
-      Logo, fondo e icono copiados del repositorio del juego; colores de su sistema de diseño.
+      Web de Boira. Una sola escena 3D (js/escena.js) detrás de toda la página; el scroll la mueve
+      (js/principal.js). Textos en js/textos.js. Cómo se monta y de dónde sale cada recurso: README.md.
     -->
-    <style>
-      :root {
-        --fondo-pagina: #0d0e10;
-        --texto: #f4efe6;
-        --ambar: #e8a548;
-        --letra-titulos: Georgia, 'Times New Roman', serif;
-        --letra-menus: system-ui, sans-serif;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        min-height: 100%;
-        background: var(--fondo-pagina);
-        color: var(--texto);
-        font-family: var(--letra-menus);
-      }
-      body {
-        min-height: 100svh;
-        display: grid;
-        grid-template-rows: 1fr auto;
-        /* La niebla de abajo sube por encima de la ilustración para que se lea el texto. */
-        background:
-          linear-gradient(to bottom, rgb(13 14 16 / 35%), rgb(13 14 16 / 15%) 35%, rgb(13 14 16 / 85%) 80%, var(--fondo-pagina)),
-          url('/fondo.webp') center 30% / cover no-repeat,
-          var(--fondo-pagina);
-      }
-      main {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: clamp(14px, 3vh, 26px);
-        padding: max(24px, env(safe-area-inset-top)) 20px 24px;
-        text-align: center;
-      }
-      .logo {
-        width: min(78vw, 420px);
-        height: auto;
-        filter: drop-shadow(0 4px 18px rgb(0 0 0 / 60%));
-      }
-      .lema {
-        margin: 0;
-        max-width: 32ch;
-        font-family: var(--letra-titulos);
-        font-style: italic;
-        font-size: clamp(17px, 2.6vw, 22px);
-        line-height: 1.4;
-        text-shadow: 0 2px 10px rgb(0 0 0 / 80%);
-      }
-      .jugar {
-        display: inline-block;
-        min-width: 220px;
-        padding: 16px 40px;
-        border-radius: 8px;
-        background: var(--ambar);
-        color: var(--fondo-pagina);
-        font-family: var(--letra-titulos);
-        font-size: clamp(22px, 3vw, 28px);
-        letter-spacing: 0.04em;
-        text-decoration: none;
-        box-shadow: 0 0 0 1px rgb(232 165 72 / 40%), 0 8px 30px rgb(232 165 72 / 25%);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-      }
-      .jugar:hover,
-      .jugar:focus-visible {
-        transform: translateY(-1px);
-        box-shadow: 0 0 0 1px rgb(232 165 72 / 60%), 0 10px 36px rgb(232 165 72 / 40%);
-        outline: none;
-      }
-      .jugar:focus-visible {
-        outline: 2px solid var(--texto);
-        outline-offset: 3px;
-      }
-      .detalle {
-        margin: 0;
-        max-width: 38ch;
-        font-size: 15px;
-        line-height: 1.5;
-        opacity: 0.85;
-        text-shadow: 0 1px 6px rgb(0 0 0 / 80%);
-      }
-      footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 8px 20px;
-        padding: 14px 20px max(14px, env(safe-area-inset-bottom));
-        font-size: 13px;
-        opacity: 0.8;
-      }
-      footer a {
-        color: inherit;
-      }
-      .idiomas {
-        display: flex;
-        gap: 4px;
-      }
-      .idiomas button {
-        min-width: 40px;
-        min-height: 32px;
-        padding: 4px 8px;
-        border: 1px solid transparent;
-        border-radius: 4px;
-        background: none;
-        color: var(--texto);
-        font: inherit;
-        cursor: pointer;
-      }
-      .idiomas button[aria-pressed='true'] {
-        border-color: var(--ambar);
-        color: var(--ambar);
-      }
-      /* Móvil en horizontal: poco alto, todo más junto. */
-      @media (max-height: 480px) {
-        main {
-          gap: 8px;
-          padding-top: max(12px, env(safe-area-inset-top));
-          padding-bottom: 8px;
-        }
-        .logo {
-          width: auto;
-          height: 34vh;
-        }
-        .lema {
-          max-width: none;
-          font-size: 16px;
-        }
-        .jugar {
-          padding: 10px 36px;
-          font-size: 22px;
-        }
-        .detalle {
-          max-width: 60ch;
-          font-size: 13px;
-        }
-        footer {
-          padding-top: 4px;
-        }
-      }
-    </style>
   </head>
   <body>
-    <main>
-      <h1 style="margin: 0">
-        <img class="logo" src="/logo.svg" alt="Boira · Vic" width="484" height="348" />
-      </h1>
-      <p class="lema" data-text="lema">La nit de la Candelera, a Vic van callar les campanes.</p>
-      <a class="jugar" href="http://31.70.89.40" data-text="jugar">Jugar</a>
-      <p class="detalle" data-text="detalle">
-        Un joc d'acció curt per al navegador del mòbil, ambientat al nucli antic de Vic. Gratuït i
-        sense instal·lar res. Millor amb el mòbil en horitzontal.
-      </p>
-    </main>
-    <footer>
-      <span data-text="autoria">Un projecte de <a href="https://mnlabs.ai">MnLabs</a></span>
-      <div class="idiomas" role="group" aria-label="Idioma">
-        <button type="button" data-idioma="ca" lang="ca">CA</button>
-        <button type="button" data-idioma="es" lang="es">ES</button>
-        <button type="button" data-idioma="en" lang="en">EN</button>
+    <canvas id="escena" aria-hidden="true"></canvas>
+
+    <header class="barra">
+      <a class="marca" href="#inicio" aria-label="Boira">
+        <img src="/inicial.svg" alt="" width="20" height="27" />
+        <span>Boira</span>
+      </a>
+      <span class="separador" aria-hidden="true"></span>
+      <nav class="menu" aria-label="Secciones">
+        <a href="#ciudad" data-t="menu.ciudad">La ciudad</a>
+        <a href="#historia" data-t="menu.historia">La historia</a>
+        <a href="#hecho" data-t="menu.hecho">Cómo está hecho</a>
+        <a href="#negocio" data-t="menu.negocio">Tu negocio</a>
+      </nav>
+      <div class="ajustes">
+        <button class="sonido" type="button" aria-pressed="false" data-t-titulo="sonido" title="Sonido">
+          <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="oculto" data-t="sonido">Sonido</span>
+        </button>
+        <div class="idiomas" role="group" aria-label="Idioma">
+          <button type="button" data-idioma="es" lang="es">ES</button>
+          <button type="button" data-idioma="en" lang="en">EN</button>
+        </div>
       </div>
-    </footer>
-    <script>
-      // Textos en los tres idiomas del juego. El lema es el del prólogo (game/src/i18n, prologo.5).
-      const TEXTOS = {
-        ca: {
-          lema: 'La nit de la Candelera, a Vic van callar les campanes.',
-          jugar: 'Jugar',
-          detalle:
-            "Un joc d'acció curt per al navegador del mòbil, ambientat al nucli antic de Vic. Gratuït i sense instal·lar res. Millor amb el mòbil en horitzontal.",
-          autoria: 'Un projecte de <a href="https://mnlabs.ai">MnLabs</a>',
-        },
-        es: {
-          lema: 'La noche de la Candelera, en Vic callaron las campanas.',
-          jugar: 'Jugar',
-          detalle:
-            'Un juego de acción corto para el navegador del móvil, ambientado en el casco antiguo de Vic. Gratis y sin instalar nada. Mejor con el móvil en horizontal.',
-          autoria: 'Un proyecto de <a href="https://mnlabs.ai">MnLabs</a>',
-        },
-        en: {
-          lema: 'On the night of the Candelera, the bells of Vic fell silent.',
-          jugar: 'Play',
-          detalle:
-            'A short action game for your phone’s browser, set in the old town of Vic. Free, nothing to install. Best played in landscape.',
-          autoria: 'A <a href="https://mnlabs.ai">MnLabs</a> project',
-        },
-      };
+      <a class="boton-barra" href="https://game.boiravic.cat/" data-jugar data-t="pildora">Jugar</a>
+    </header>
 
-      function idiomaInicial() {
-        try {
-          const guardado = localStorage.getItem('boira.web.idioma');
-          if (guardado && TEXTOS[guardado]) return guardado;
-        } catch {}
-        const navegador = (navigator.language || 'ca').slice(0, 2);
-        return navegador === 'es' || navegador === 'en' ? navegador : 'ca';
-      }
+    <main>
+      <!-- 1. Portada: la campana en la niebla -->
+      <section id="inicio" class="inicio" data-escena>
+        <h1><img class="logo" src="/logo.svg" alt="Boira · Vic" width="484" height="348" /></h1>
+        <p class="lema" data-t="lema">La noche de la Candelera, en Vic callaron las campanas.</p>
+        <div class="acciones">
+          <a class="boton principal" href="https://game.boiravic.cat/" data-jugar data-t="jugar">Jugar ahora</a>
+          <a class="boton secundario" href="#cifras" data-t="descubrir">Descubrir Boira</a>
+        </div>
+        <p class="nota" data-t="nota">Gratis, en el navegador del móvil. Mejor en horizontal.</p>
+        <button class="pista" type="button" data-campana>
+          <span class="rombo" aria-hidden="true"></span><span data-t="pista">Toca la campana</span>
+        </button>
+      </section>
 
-      function ponerIdioma(idioma) {
-        document.documentElement.lang = idioma;
-        for (const el of document.querySelectorAll('[data-text]')) {
-          el.innerHTML = TEXTOS[idioma][el.dataset.text];
-        }
-        for (const b of document.querySelectorAll('[data-idioma]')) {
-          b.setAttribute('aria-pressed', String(b.dataset.idioma === idioma));
-        }
-        try {
-          localStorage.setItem('boira.web.idioma', idioma);
-        } catch {}
-      }
+      <!-- 2. Qué es, en tres frases -->
+      <section id="cifras" class="fijada" style="--alto: 320vh" data-escena>
+        <div class="lamina">
+          <div class="frase" data-de="0.04" data-a="0.30">
+            <h2 data-t="cifra1">Un juego de acción de 90 minutos.</h2>
+            <p data-t="cifra1.p">Fantasía oscura, con principio y final. Se termina en una tarde.</p>
+          </div>
+          <div class="frase" data-de="0.36" data-a="0.62">
+            <h2 data-t="cifra2">En la Vic real, calle a calle.</h2>
+            <p data-t="cifra2.p">El casco antiguo, recreado con datos de verdad.</p>
+          </div>
+          <div class="frase" data-de="0.68" data-a="0.96">
+            <h2 data-t="cifra3">Sin instalar nada.</h2>
+            <p data-t="cifra3.p">Se abre en el navegador del móvil y se juega con el pulgar.</p>
+          </div>
+        </div>
+      </section>
 
-      for (const b of document.querySelectorAll('[data-idioma]')) {
-        b.addEventListener('click', () => ponerIdioma(b.dataset.idioma));
-      }
-      ponerIdioma(idiomaInicial());
-    </script>
+      <!-- 3. La ciudad: el mapa que se levanta -->
+      <section id="ciudad" class="fijada ciudad" style="--alto: 1100vh" data-escena>
+        <div class="lamina">
+          <div class="rotulo" data-de="0.00" data-a="0.09">
+            <p class="antetitulo" data-t="ciudad.ante">La ciudad</p>
+            <h2 data-t="ciudad.1">Esto es Vic.</h2>
+            <p data-t="ciudad.1.p">No una ciudad inventada: la de verdad. Así se ha levantado.</p>
+          </div>
+          <div class="rotulo" data-de="0.10" data-a="0.23">
+            <p class="paso">01</p>
+            <h2 data-t="ciudad.2">Primero, las calles.</h2>
+            <p data-t="ciudad.2.p">Diez kilómetros trazados con los datos abiertos de OpenStreetMap.</p>
+          </div>
+          <div class="rotulo" data-de="0.25" data-a="0.39">
+            <p class="paso">02</p>
+            <h2 data-t="ciudad.3">Después, cada casa.</h2>
+            <p data-t="ciudad.3.p">1.374 edificios con su planta del Catastro y su altura medida con láser desde el aire.</p>
+          </div>
+          <div class="rotulo" data-de="0.41" data-a="0.51">
+            <p class="paso">03</p>
+            <h2 data-t="ciudad.4">Luego, la piedra y la niebla.</h2>
+            <p data-t="ciudad.4.p">Cal, arenisca y teja sobre el relieve real: de la Plaça Major a la Catedral se bajan 14 metros.</p>
+          </div>
+          <div class="rotulo" data-de="0.53" data-a="0.60">
+            <p class="paso">04</p>
+            <h2 data-t="ciudad.5">70 lugares reales.</h2>
+            <p data-t="ciudad.5.p">Estos cinco marcan el camino del peregrino.</p>
+          </div>
+
+          <article class="ficha" data-de="0.62" data-a="0.68" data-lugar="0">
+            <p class="paso">01</p>
+            <h3>Pont de Queralt</h3>
+            <p data-t="lugar.B08">Puente románico de cuatro arcos, del siglo XI o XII. Hasta 1274, la entrada a Vic desde Barcelona.</p>
+            <figure>
+              <img src="/imagenes/juego-queralt.webp" alt="" loading="lazy" width="1200" height="778" />
+              <figcaption><span data-t="enjuego">En el juego</span> · <span data-t="lugar.B08.j">Por aquí llega el peregrino.</span></figcaption>
+            </figure>
+          </article>
+          <article class="ficha" data-de="0.70" data-a="0.76" data-lugar="1">
+            <p class="paso">02</p>
+            <h3>Catedral de Sant Pere</h3>
+            <p data-t="lugar.A03">Campanario y cripta románicos del abad Oliba, claustro gótico y templo neoclásico.</p>
+            <figure>
+              <img src="/imagenes/juego-catedral.webp" alt="" loading="lazy" width="1200" height="778" />
+              <figcaption><span data-t="enjuego">En el juego</span> · <span data-t="lugar.A03.j">Sellada. Para entrar hacen falta dos llaves.</span></figcaption>
+            </figure>
+          </article>
+          <article class="ficha" data-de="0.78" data-a="0.84" data-lugar="2">
+            <p class="paso">03</p>
+            <h3>Plaça Major</h3>
+            <p data-t="lugar.A01">Más de 6.000 m² de plaza porticada, con mercado los martes y los sábados desde la Edad Media.</p>
+            <figure>
+              <img src="/imagenes/juego-placa-major.webp" alt="" loading="lazy" width="1200" height="778" />
+              <figcaption><span data-t="enjuego">En el juego</span> · <span data-t="lugar.A01.j">Poca niebla, tiendas y un respiro.</span></figcaption>
+            </figure>
+          </article>
+          <article class="ficha" data-de="0.86" data-a="0.92" data-lugar="3">
+            <p class="paso">04</p>
+            <h3>Casa de la Ciutat</h3>
+            <p data-t="lugar.A02">La casa del Consell, de finales del siglo XIV, con su ventanal gótico de 1509.</p>
+            <figure>
+              <img src="/imagenes/juego-casa-ciutat.webp" alt="" loading="lazy" width="1200" height="764" />
+              <figcaption><span data-t="enjuego">En el juego</span> · <span data-t="lugar.A02.j">Aquí espera la primera llave.</span></figcaption>
+            </figure>
+          </article>
+          <article class="ficha" data-de="0.94" data-a="1.01" data-lugar="4">
+            <p class="paso">05</p>
+            <h3>Temple Romà</h3>
+            <p data-t="lugar.A04">Un templo romano que estuvo escondido dentro del castillo de los Montcada hasta 1882.</p>
+            <figure>
+              <img src="/imagenes/juego-temple-roma.webp" alt="" loading="lazy" width="1200" height="759" />
+              <figcaption><span data-t="enjuego">En el juego</span> · <span data-t="lugar.A04.j">La segunda llave. Y, bajo el templo, la cadena.</span></figcaption>
+            </figure>
+          </article>
+        </div>
+        <div class="etiquetas" aria-hidden="true"></div>
+      </section>
+
+      <!-- 4. La historia: el prólogo del juego -->
+      <section id="historia" class="fijada historia" style="--alto: 820vh" data-escena>
+        <div class="lamina">
+          <p class="antetitulo" data-de="0.00" data-a="0.13" data-t="historia.ante">La historia</p>
+          <p class="verso" data-de="0.02" data-a="0.13" data-t="prologo.1">Antes de la ciudad, la Plana era un mar.</p>
+          <p class="verso" data-de="0.15" data-a="0.27" data-t="prologo.2">Cuando el mar se fue, algo se quedó dormido en el fondo. Su aliento es la niebla.</p>
+          <p class="verso" data-de="0.29" data-a="0.41" data-t="prologo.3">Unos lo ataron con una cadena. Otros lo mecieron con campanas.</p>
+          <p class="verso" data-de="0.43" data-a="0.55" data-t="prologo.4">Encima creció Vic. Mientras sonaron las campanas, durmió.</p>
+          <p class="verso" data-de="0.57" data-a="0.69" data-t="prologo.5">La noche de la Candelera, en Vic callaron las campanas. La tierra tembló.</p>
+          <p class="verso" data-de="0.71" data-a="0.83" data-t="prologo.6">Su aliento subió por las calles. Quien lo respira olvida quién es.</p>
+          <p class="verso" data-de="0.85" data-a="0.99" data-t="prologo.7">Por el camino de Barcelona llega un peregrino. Todavía recuerda.</p>
+        </div>
+        <div class="prologo-estatico" aria-hidden="true"></div>
+      </section>
+
+      <!-- 5. Cómo está hecho -->
+      <section id="hecho" class="hecho" data-escena>
+        <div class="contenido">
+          <p class="antetitulo" data-t="hecho.ante">Cómo está hecho</p>
+          <h2 data-t="hecho.titulo">Hecho en Vic, con inteligencia artificial.</h2>
+          <p class="entrada" data-t="hecho.p">
+            Tres personas y mucha IA. El código se escribe con Claude Code y Codex, el arte se genera con
+            Higgsfield y se acaba en Blender, y la ciudad sale de datos públicos. Todo funciona en el navegador,
+            con Babylon.js.
+          </p>
+          <ul class="datos">
+            <li><strong>70</strong><span data-t="dato.lugares">lugares reales</span></li>
+            <li><strong>1.374</strong><span data-t="dato.edificios">edificios medidos</span></li>
+            <li><strong>12</strong><span data-t="dato.comercios">comercios de verdad</span></li>
+            <li><strong>3</strong><span data-t="dato.idiomas">idiomas</span></li>
+          </ul>
+          <div class="equipo">
+            <p class="antetitulo" data-t="equipo.ante">El equipo</p>
+            <ul>
+              <li>Ivan Monells</li>
+              <li>Alex Gustescu</li>
+              <li>Cristina Calvo</li>
+            </ul>
+            <p data-t="equipo.p">De <a href="https://mnlabs.ai" target="_blank" rel="noopener">MnLabs</a>, la consultora de inteligencia artificial de Vic.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Tu negocio en el juego -->
+      <section id="negocio" class="negocio" data-escena>
+        <div class="hoja">
+          <p class="antetitulo" data-t="negocio.ante">Para comercios de Vic</p>
+          <h2 data-t="negocio.titulo">Tu negocio, dentro del juego.</h2>
+          <p data-t="negocio.p">Por 50 € lo recreamos en Boira: la fachada con su rótulo, el interior y, si quieres, a ti como personaje.</p>
+          <a class="boton tinta" href="mailto:ivan@mnlabs.ai" data-correo data-t="negocio.boton">Escribir a Ivan</a>
+        </div>
+      </section>
+
+      <!-- 7. Cierre: vuelta a la campana -->
+      <section id="cierre" class="fijada cierre" style="--alto: 230vh" data-escena>
+        <div class="lamina">
+          <div class="final" data-de="0.55" data-a="1.01">
+            <h2 data-t="cierre">La niebla no se levantará sola.</h2>
+            <a class="boton principal grande" href="https://game.boiravic.cat/" data-jugar data-t="jugar">Jugar ahora</a>
+          </div>
+          <footer class="pie" data-de="0.7" data-a="1.01">
+            <p><span data-t="pie.autoria">Un proyecto de</span> <a href="https://mnlabs.ai" target="_blank" rel="noopener">MnLabs</a></p>
+            <p><a href="https://www.linkedin.com/in/ivanmonells/" target="_blank" rel="noopener">Ivan Monells</a></p>
+            <p class="creditos" data-t="pie.creditos">
+              Mapa: © OpenStreetMap contributors (ODbL), Dirección General del Catastro, ICGC e IGN (CC BY 4.0).
+            </p>
+            <p class="creditos">© 2026 MnLabs</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/principal.js"></script>
   </body>
 </html>
