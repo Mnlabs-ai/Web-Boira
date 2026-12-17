@@ -1,24 +1,82 @@
-# Web de Boira
+# Boira · Vic
 
-Portada de Boira, el juego de MnLabs ambientado en el casco antiguo de Vic: logo, lema y un botón **Jugar** que lleva al juego. En catalán, castellano e inglés.
+Web del [juego de MnLabs](https://github.com/Mnlabs-ai/proyecto-juego-mnlabs) ambientado en el casco antiguo de Vic. El recorrido adapta materiales de «Cómo se ha hecho Boira · Vic» v4.5.1. Está disponible en catalán, castellano e inglés.
 
-Está en **https://boiravic.cat**, servida desde el VPS del juego: cada pocos minutos el VPS descarga los cambios de este repositorio y se ven al momento (ver `deploy/poner-dominios.sh` y `deploy/vigilar.sh` en el repositorio del juego). Es una web estática: no se compila, se sirven los archivos tal cual.
+## Probar la web
 
-La carpeta `.github` la añadió IONOS Deploy Now, con el que se publicó al principio en una dirección provisional.
+Desde la raíz del repositorio, inicia un servidor estático y abre [localhost en el puerto 4173](http://127.0.0.1:4173/).
 
-| Archivo | Qué es |
-|---|---|
-| `index.html` | La página, con los estilos y los textos de los tres idiomas dentro |
-| `logo.svg` | Logo para fondo oscuro. Copia de `arte/marca/boira-completo-noche.svg` del juego |
-| `fondo.webp` | Ilustración de la pantalla de título. Copia de `game/public/assets/imagenes/img_titulo.webp` |
-| `favicon.svg`, `icono-180.png` | Iconos del juego |
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1
+```
 
-## A dónde lleva el botón Jugar
+La web usa módulos de JavaScript y carga recursos por HTTP. Todos los archivos necesarios están en el repositorio. Se puede desplegar sin instalar dependencias y sin compilar.
 
-Al juego, en **https://game.boiravic.cat** (el `game.` del dominio por el que se entra). Lo decide un pequeño script al final de `index.html`. Desde otra dirección (la provisional de Deploy Now o la IP), lleva a la IP del VPS, `http://31.70.89.40`.
+El servidor de [boiravic.cat](https://boiravic.cat/) recoge los cambios de la rama principal periódicamente. Los scripts de despliegue están en `deploy/poner-dominios.sh` y `deploy/vigilar.sh` en el repositorio del juego. La configuración de IONOS en `.github` corresponde al despliegue provisional.
 
-## Cambiar los textos
+## Recorrido
 
-Están al final de `index.html`, en `TEXTOS`, uno por idioma (`ca`, `es`, `en`). El lema es el del prólogo del juego.
+| Enlace | Contenido |
+| --- | --- |
+| `#inicio` · `#leyenda` | El Pont de Queralt y la leyenda de la víbria. Al bajar, la niebla se abre sobre las calles de Vic |
+| `#mapa` | Calles de OpenStreetMap, edificios del Catastro sobre el relieve del ICGC y acabado de Vic |
+| `#vic` | Paseo por el Pont de Queralt, la Catedral de Sant Pere, el Temple Romà y la Plaça Major |
+| `#proyecto` · `#plaza` · `#niebla` | El equipo, la producción con IA, la corrección de Casa Costa y el rendimiento en el móvil |
+| `#comercio` · `#jugar` | La Llibreria Kritik, el contacto con Iván, el cierre animado, el juego y MnLabs |
 
-Juego: [Mnlabs-ai/proyecto-juego-mnlabs](https://github.com/Mnlabs-ai/proyecto-juego-mnlabs).
+La cabecera mantiene el botón **Jugar** durante todo el recorrido. Los enlaces de juego usan `https://game.boiravic.cat/` o `https://game.boiragame.com/` según el dominio. En local y en direcciones provisionales se usa la primera dirección. La invitación a comercios abre el cliente de correo con el asunto y el mensaje en el idioma seleccionado. El visitante decide si envía el mensaje.
+
+## Primera visita
+
+La imagen del puente, los textos y la cabecera se muestran antes de iniciar WebGL2. La pista de desplazamiento desaparece en cuanto el visitante baja. La leyenda y el mapa se preparan durante el recorrido. Los modelos del río se descargan con la ciudad. El vídeo de la plaza conserva su resolución original y admite peticiones por rangos. En servidores sin esa opción se utiliza una copia temporal del MP4 completo.
+
+Para verificar la carga, abre la pestaña Red del navegador con la caché desactivada, recarga la raíz sin ancla y espera en el puente hasta que el personaje se mueva. Comprueba que aún no se han solicitado el vídeo, el sonido, la víbria, la ciudad ni los modelos de las orillas. Con ahorro de datos o movimiento reducido tampoco se deben descargar los modelos de portada.
+
+## Edición
+
+- `index.html` contiene las secciones, los textos en castellano y los controles. `idiomas.js` contiene las traducciones, los textos dinámicos y el correo. Las claves `data-t` se aplican al texto y las claves `data-a` a las etiquetas accesibles.
+- `boira.css` define las vistas, la niebla, el recorrido por Vic y el modo de movimiento reducido. `data-length` en cada sección indica la distancia de desplazamiento en alturas de pantalla.
+- `boira.js` coordina el desplazamiento nativo, la carga de recursos, el diálogo y el sonido. Se guardan las preferencias en `boira.web.idioma` y `boira.web.sonido`. La música está desactivada por defecto. Los antiguos enlaces a `#esquila` llevan directamente al mapa.
+- `escena.js` comparte un lienzo Three.js entre el puente, la leyenda, el mapa, el paseo y el cierre. El avance y el retroceso controlan la apertura de la niebla. Las tres fases del mapa usan geometría 3D. Si falta WebGL2, el visitante prefiere reducir el movimiento o tiene activado el ahorro de datos, el mapa conserva las tres vistas en imágenes.
+- `vic.js` coloca la cámara en la vista general, en los cuatro lugares y sobre los tejados al anochecer. `modelos/ciudad.bin` contiene la geometría simplificada del casco antiguo. `modelos/rincones.bin` añade el detalle de las cuatro paradas y solo se dibuja el que corresponde al lugar cercano. Ambos se decodifican con meshoptimizer. `modelos/cuello.bin` contiene los vértices del cuello, con sus normales y coordenadas de textura.
+- `video/casa-costa.mp4` muestra el cambio de la fachada y el paso por los arcos en 1920 × 1080 a 24 fotogramas por segundo. Se carga al acercarse a la plaza. Si el vídeo falla o está activo el ahorro de datos o el movimiento reducido, el control recorre las fases en imágenes.
+- `imagenes/`, `fuentes/` y `sonido/` contienen los medios. `creditos.txt` recoge las fuentes de datos y licencias.
+
+## Comprobar un cambio
+
+Prueba la portada y los enlaces directos en horizontal y vertical. Desde la leyenda, baja despacio y comprueba que la niebla se abra directamente sobre el plano y vuelva a cubrirlo al subir. Recorre el mapa con el desplazamiento y los tres botones. Comprueba el paseo en ambas direcciones y salta entre las cuatro paradas con los controles bajo cada nombre. Arrastra el control del vídeo de la plaza, compruébalo con las flechas y abre la comparación de Casa Costa. Ciérrala con Escape. Repite con movimiento reducido y comprueba el idioma después de recargar. Verifica los enlaces del juego, el correo y MnLabs antes de publicar.
+
+## Actualizar los modelos
+
+La web está lista para servir. Para reconstruir los modelos de portada y los tres archivos binarios con los originales de la presentación 4.5.1, usa la carpeta de recursos de edición que contiene `puente.glb`, `peregrino.glb`, `vila.bin`, `cuerpo.glb` y las texturas. Desde la raíz de la web, con Node.js 22 o superior, ejecuta lo siguiente sustituyendo la ruta de ejemplo.
+
+```sh
+directorio=$(mktemp -d)
+npm install --prefix "$directorio" three@0.175.0 meshoptimizer@0.25.0 @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1
+cp scripts/preparar-portada.mjs scripts/preparar-vic.mjs "$directorio/"
+node "$directorio/preparar-portada.mjs" /ruta/a/la/presentacion/src/recursos
+node "$directorio/preparar-vic.mjs" /ruta/a/la/presentacion/src/recursos
+```
+
+## Regenerar Three.js
+
+Solo hace falta al actualizar la dependencia. Este comando genera el módulo incluido en `vendor/three.js` desde la raíz de la web. Si cambia la versión, revisa también la licencia en `creditos.txt`.
+
+```sh
+directorio=$(mktemp -d)
+npm install --prefix "$directorio" three@0.175.0 esbuild@0.28.2
+cat > "$directorio/motor.js" <<'JS'
+export {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+export {
+  WebGLRenderer, WebGLRenderTarget, BufferAttribute, DynamicDrawUsage, CubicBezierCurve3, PCFSoftShadowMap, Scene, Group, BufferGeometry, Float32BufferAttribute, Vector2, Vector3, Color,
+  PerspectiveCamera, OrthographicCamera, HemisphereLight, DirectionalLight, PointLight, Mesh, MeshBasicMaterial, MeshStandardMaterial, MeshLambertMaterial, Shape, ShapeGeometry, RepeatWrapping, CylinderGeometry,
+  ShaderMaterial, CircleGeometry, PlaneGeometry, SphereGeometry, BoxGeometry, LineSegments, LineBasicMaterial, ShapeUtils, Points, PointsMaterial,
+  AdditiveBlending, DoubleSide, CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping, NoToneMapping,
+  AnimationMixer, FogExp2, TextureLoader, SpriteMaterial, Sprite, Raycaster
+} from 'three'
+export {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+export {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+JS
+"$directorio/node_modules/.bin/esbuild" "$directorio/motor.js" --bundle --format=esm --minify --legal-comments=inline --outfile=vendor/three.js
+sed -i 's/[[:blank:]]\+$//' vendor/three.js
+```

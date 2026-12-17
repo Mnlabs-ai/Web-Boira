@@ -1,248 +1,236 @@
 <!doctype html>
-<html lang="ca">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Boira · Vic</title>
-    <meta
-      name="description"
-      content="Boira, un joc d'acció curt per al navegador del mòbil, ambientat al nucli antic de Vic."
-    />
-    <meta name="theme-color" content="#0d0e10" />
-    <meta property="og:title" content="Boira · Vic" />
-    <meta property="og:description" content="La nit de la Candelera, a Vic van callar les campanes." />
-    <meta property="og:image" content="/fondo.webp" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/icono-180.png" />
-    <!--
-      Web de Boira (boiragame.com y boiravic.cat). El botón Jugar lleva al juego, en game. del mismo dominio (ver README.md).
-      Logo, fondo e icono copiados del repositorio del juego; colores de su sistema de diseño.
-    -->
-    <style>
-      :root {
-        --fondo-pagina: #0d0e10;
-        --texto: #f4efe6;
-        --ambar: #e8a548;
-        --letra-titulos: Georgia, 'Times New Roman', serif;
-        --letra-menus: system-ui, sans-serif;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        margin: 0;
-        min-height: 100%;
-        background: var(--fondo-pagina);
-        color: var(--texto);
-        font-family: var(--letra-menus);
-      }
-      body {
-        min-height: 100svh;
-        display: grid;
-        grid-template-rows: 1fr auto;
-        /* La niebla de abajo sube por encima de la ilustración para que se lea el texto. */
-        background:
-          linear-gradient(to bottom, rgb(13 14 16 / 35%), rgb(13 14 16 / 15%) 35%, rgb(13 14 16 / 85%) 80%, var(--fondo-pagina)),
-          url('/fondo.webp') center 30% / cover no-repeat,
-          var(--fondo-pagina);
-      }
-      main {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: clamp(14px, 3vh, 26px);
-        padding: max(24px, env(safe-area-inset-top)) 20px 24px;
-        text-align: center;
-      }
-      .logo {
-        width: min(78vw, 420px);
-        height: auto;
-        filter: drop-shadow(0 4px 18px rgb(0 0 0 / 60%));
-      }
-      .lema {
-        margin: 0;
-        max-width: 32ch;
-        font-family: var(--letra-titulos);
-        font-style: italic;
-        font-size: clamp(17px, 2.6vw, 22px);
-        line-height: 1.4;
-        text-shadow: 0 2px 10px rgb(0 0 0 / 80%);
-      }
-      .jugar {
-        display: inline-block;
-        min-width: 220px;
-        padding: 16px 40px;
-        border-radius: 8px;
-        background: var(--ambar);
-        color: var(--fondo-pagina);
-        font-family: var(--letra-titulos);
-        font-size: clamp(22px, 3vw, 28px);
-        letter-spacing: 0.04em;
-        text-decoration: none;
-        box-shadow: 0 0 0 1px rgb(232 165 72 / 40%), 0 8px 30px rgb(232 165 72 / 25%);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-      }
-      .jugar:hover,
-      .jugar:focus-visible {
-        transform: translateY(-1px);
-        box-shadow: 0 0 0 1px rgb(232 165 72 / 60%), 0 10px 36px rgb(232 165 72 / 40%);
-        outline: none;
-      }
-      .jugar:focus-visible {
-        outline: 2px solid var(--texto);
-        outline-offset: 3px;
-      }
-      .detalle {
-        margin: 0;
-        max-width: 38ch;
-        font-size: 15px;
-        line-height: 1.5;
-        opacity: 0.85;
-        text-shadow: 0 1px 6px rgb(0 0 0 / 80%);
-      }
-      footer {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: center;
-        gap: 8px 20px;
-        padding: 14px 20px max(14px, env(safe-area-inset-bottom));
-        font-size: 13px;
-        opacity: 0.8;
-      }
-      footer a {
-        color: inherit;
-      }
-      .idiomas {
-        display: flex;
-        gap: 4px;
-      }
-      .idiomas button {
-        min-width: 40px;
-        min-height: 32px;
-        padding: 4px 8px;
-        border: 1px solid transparent;
-        border-radius: 4px;
-        background: none;
-        color: var(--texto);
-        font: inherit;
-        cursor: pointer;
-      }
-      .idiomas button[aria-pressed='true'] {
-        border-color: var(--ambar);
-        color: var(--ambar);
-      }
-      /* Móvil en horizontal: poco alto, todo más junto. */
-      @media (max-height: 480px) {
-        main {
-          gap: 8px;
-          padding-top: max(12px, env(safe-area-inset-top));
-          padding-bottom: 8px;
-        }
-        .logo {
-          width: auto;
-          height: 34vh;
-        }
-        .lema {
-          max-width: none;
-          font-size: 16px;
-        }
-        .jugar {
-          padding: 10px 36px;
-          font-size: 22px;
-        }
-        .detalle {
-          max-width: 60ch;
-          font-size: 13px;
-        }
-        footer {
-          padding-top: 4px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1 style="margin: 0">
-        <img class="logo" src="/logo.svg" alt="Boira · Vic" width="484" height="348" />
-      </h1>
-      <p class="lema" data-text="lema">La nit de la Candelera, a Vic van callar les campanes.</p>
-      <a class="jugar" href="https://game.boiragame.com" data-text="jugar">Jugar</a>
-      <p class="detalle" data-text="detalle">
-        Un joc d'acció curt per al navegador del mòbil, ambientat al nucli antic de Vic. Gratuït i
-        sense instal·lar res. Millor amb el mòbil en horitzontal.
-      </p>
-    </main>
-    <footer>
-      <span data-text="autoria">Un projecte de <a href="https://mnlabs.ai">MnLabs</a></span>
-      <div class="idiomas" role="group" aria-label="Idioma">
-        <button type="button" data-idioma="ca" lang="ca">CA</button>
-        <button type="button" data-idioma="es" lang="es">ES</button>
-        <button type="button" data-idioma="en" lang="en">EN</button>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Boira · Vic</title>
+  <meta name="description" content="Un juego de acción en el casco antiguo de Vic. Descubre la leyenda, cómo hicimos la ciudad y juega gratis desde tu navegador.">
+  <meta name="theme-color" content="#080f18">
+  <meta property="og:title" content="Boira · Vic">
+  <meta property="og:description" content="La nit de la Candelera, a Vic van callar les campanes.">
+  <meta property="og:image" content="/imagenes/inicio.webp">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icono-180.png">
+  <link rel="preload" href="imagenes/inicio.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="fuentes/Cormorant500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fuentes/Geist400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="boira.css">
+  <script type="module" src="boira.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="email" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  </svg>
+  <header id="cabecera">
+    <a class="brand" href="#inicio" aria-label="Boira"><img src="boira.svg" width="100" height="37" alt=""></a>
+    <button class="toggle" aria-expanded="false" aria-controls="capitulos">
+      <svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h13"/></svg><span data-t="menu">Menú</span>
+    </button>
+    <nav id="capitulos" aria-label="Recorrido" data-a="nav">
+      <a href="#leyenda" data-t="legend">La leyenda</a>
+      <a class="on-phone" href="#mapa" data-t="map">El mapa</a>
+      <a class="on-phone" href="#vic" data-t="visit">Descubre Vic</a>
+      <a href="#proyecto" data-t="made">Cómo se hizo</a>
+      <a class="on-phone" href="#plaza">Plaça Major</a>
+      <a href="#comercio" data-t="business">Tu negocio</a>
+    </nav>
+    <div class="languages">
+      <button id="idioma" aria-label="Idioma" data-a="lang" aria-expanded="false" aria-controls="lenguas"><span>ES</span><svg viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg></button>
+      <div id="lenguas" hidden>
+        <button data-lang="ca" lang="ca">Català</button>
+        <button data-lang="es" lang="es">Español</button>
+        <button data-lang="en" lang="en">English</button>
       </div>
-    </footer>
-    <script>
-      // Textos en los tres idiomas del juego. El lema es el del prólogo (game/src/i18n, prologo.5).
-      const TEXTOS = {
-        ca: {
-          lema: 'La nit de la Candelera, a Vic van callar les campanes.',
-          jugar: 'Jugar',
-          detalle:
-            "Un joc d'acció curt per al navegador del mòbil, ambientat al nucli antic de Vic. Gratuït i sense instal·lar res. Millor amb el mòbil en horitzontal.",
-          autoria: 'Un projecte de <a href="https://mnlabs.ai">MnLabs</a>',
-        },
-        es: {
-          lema: 'La noche de la Candelera, en Vic callaron las campanas.',
-          jugar: 'Jugar',
-          detalle:
-            'Un juego de acción corto para el navegador del móvil, ambientado en el casco antiguo de Vic. Gratis y sin instalar nada. Mejor con el móvil en horizontal.',
-          autoria: 'Un proyecto de <a href="https://mnlabs.ai">MnLabs</a>',
-        },
-        en: {
-          lema: 'On the night of the Candelera, the bells of Vic fell silent.',
-          jugar: 'Play',
-          detalle:
-            'A short action game for your phone’s browser, set in the old town of Vic. Free, nothing to install. Best played in landscape.',
-          autoria: 'A <a href="https://mnlabs.ai">MnLabs</a> project',
-        },
-      };
-
-      function idiomaInicial() {
-        try {
-          const guardado = localStorage.getItem('boira.web.idioma');
-          if (guardado && TEXTOS[guardado]) return guardado;
-        } catch {}
-        const navegador = (navigator.language || 'ca').slice(0, 2);
-        return navegador === 'es' || navegador === 'en' ? navegador : 'ca';
-      }
-
-      function ponerIdioma(idioma) {
-        document.documentElement.lang = idioma;
-        for (const el of document.querySelectorAll('[data-text]')) {
-          el.innerHTML = TEXTOS[idioma][el.dataset.text];
-        }
-        for (const b of document.querySelectorAll('[data-idioma]')) {
-          b.setAttribute('aria-pressed', String(b.dataset.idioma === idioma));
-        }
-        try {
-          localStorage.setItem('boira.web.idioma', idioma);
-        } catch {}
-      }
-
-      // El juego está en game. del mismo dominio: boiragame.com lleva a game.boiragame.com y
-      // boiravic.cat a game.boiravic.cat. Desde otra dirección (la provisional de Deploy Now, la IP),
-      // el botón lleva a la IP del VPS.
-      const dominio = location.hostname.replace(/^www\./, '');
-      document.querySelector('.jugar').href = /^(boiragame\.com|boiravic\.cat)$/.test(dominio)
-        ? `https://game.${dominio}`
-        : 'http://31.70.89.40';
-
-      for (const b of document.querySelectorAll('[data-idioma]')) {
-        b.addEventListener('click', () => ponerIdioma(b.dataset.idioma));
-      }
-      ponerIdioma(idiomaInicial());
-    </script>
-  </body>
+    </div>
+    <button id="sonido" aria-pressed="false" aria-label="Sonido" data-a="sound">
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <a class="play" data-t="play" href="https://game.boiravic.cat/">Jugar</a>
+  </header>
+  <main>
+    <div id="mundo" aria-hidden="true"></div>
+    <section id="inicio" data-length="1.25" aria-labelledby="nombre">
+      <div class="scene">
+        <img class="back" src="imagenes/inicio.webp" fetchpriority="high" alt="">
+        <div class="mist"></div>
+        <div class="shade"></div>
+        <svg class="scroll-hint" viewBox="0 0 26 49" aria-hidden="true">
+          <rect x="3" y="1" width="20" height="32" rx="10"/>
+          <path d="M13 8v5"/><path d="m7 40 6 6 6-6"/>
+        </svg>
+        <div class="copy intro">
+          <h1 id="nombre"><img src="logo.svg" class="signature" width="484" height="348" alt="Boira · Vic"></h1>
+          <div class="intro-text">
+            <p class="motto"><span data-t="tag1">La noche de la Candelera,</span> <span data-t="tag2">en Vic callaron las campanas.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="leyenda" data-length="1" aria-labelledby="aliento">
+      <div class="scene">
+        <img class="back" data-src="vibria" alt="">
+        <div class="mist"></div><div class="shade"></div>
+        <div class="copy">
+          <p class="kicker" data-t="legend">La leyenda</p>
+          <h2 id="aliento"><span data-t="mist1">La niebla</span> <em data-t="mist2">es su aliento.</em></h2>
+          <p data-t="myth">Bajo Vic duerme una víbria llamada Boira. Desde que callaron las campanas, su aliento cubre las calles. Quien lo respira demasiado tiempo olvida quién es.</p>
+        </div>
+      </div>
+    </section>
+    <section id="mapa" data-length="5.6" aria-label="Cómo se hizo Vic" data-a="building">
+      <div class="scene">
+        <div class="atlas">
+          <img data-src="calles" alt="">
+          <img data-src="casas" alt="">
+          <img data-src="vic" alt="">
+        </div>
+        <div class="vapores" aria-hidden="true"><i></i><i></i></div>
+        <div class="shade"></div>
+        <div class="copy">
+          <p class="kicker" data-t="building">Cómo se hizo Vic</p>
+          <div class="layers" aria-live="polite">
+            <div aria-hidden="false">
+              <h2 data-t="streets">Las calles.</h2>
+              <p data-t="osm">Desde la Plaça Major trazamos las calles del casco antiguo con datos de OpenStreetMap.</p>
+            </div>
+            <div aria-hidden="true">
+              <h2 data-t="houses">Los edificios.</h2>
+              <p data-t="land">Levantamos las casas del Catastro sobre el relieve del ICGC y ajustamos las puertas al nivel de la calle.</p>
+            </div>
+            <div aria-hidden="true">
+              <h2 data-t="lights">Vic cobra vida.</h2>
+              <p data-t="design">Añadimos tejados, fachadas y faroles. Cada luz señala un lugar de Vic que puedes visitar en el juego.</p>
+            </div>
+          </div>
+          <div class="steps" role="group" aria-label="Capas de Vic" data-a="layers">
+            <button aria-pressed="true" data-t="road">Calles</button>
+            <button aria-pressed="false" data-t="buildingTab">Edificios</button>
+            <button aria-pressed="false" data-t="city">Ciudad</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="vic" data-length="6.9" aria-label="Descubre Vic" data-a="visit">
+      <div class="scene">
+        <div class="route" aria-hidden="true">
+          <img data-src="pont" alt=""><img data-src="catedral" alt="">
+          <img data-src="temple" alt=""><img data-src="major" alt="">
+        </div>
+        <div class="shade"></div>
+        <div class="visit">
+          <h2 id="descubre" aria-live="polite">Pont de Queralt</h2>
+          <div class="stops" aria-label="Lugares de Vic" data-a="places" role="group">
+            <button aria-label="Pont de Queralt" title="Pont de Queralt"></button>
+            <button aria-label="Catedral de Sant Pere" title="Catedral de Sant Pere"></button>
+            <button aria-label="Temple Romà" title="Temple Romà"></button>
+            <button aria-label="Plaça Major" title="Plaça Major"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="proyecto" data-length="1.6" aria-labelledby="equipo">
+      <div class="scene">
+        <div class="team">
+          <h2 id="equipo" data-t="first">Nuestro primer juego.</h2>
+          <p data-t="week">En MnLabs dedicamos una semana intensiva a Boira. Entre los tres diseñamos la aventura y usamos Claude Code y Codex para que la IA escribiera el código. Cada cambio lo probamos jugando.</p>
+          <div class="authors">
+            <img data-src="equipo" width="1600" height="900" alt="">
+            <dl>
+              <div><dt>Iván</dt><dd data-t="ivan">Dirección, luz y sonido</dd></div>
+              <div><dt>Cris</dt><dd data-t="cris">Jugabilidad y sistemas</dd></div>
+              <div><dt>Álex</dt><dd data-t="alex">Ciudad y personajes</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="plaza" data-length="4.25" aria-labelledby="paso">
+      <div class="scene">
+        <video id="voltes" preload="none" muted playsinline aria-hidden="true"></video>
+        <div class="revisions">
+          <img data-src="maqueta" alt=""><img data-src="fachadas" alt=""><img data-src="arcos" alt=""><img data-src="luz" alt="">
+        </div>
+        <img class="back arcade" data-src="porches" alt="">
+        <div class="shade"></div>
+        <div class="copy">
+          <p class="kicker">Plaça Major</p>
+          <h2 id="paso"><span data-t="wall1">Por aquí no</span> <em data-t="wall2">se podía pasar.</em></h2>
+          <h2 id="paso-final" hidden></h2>
+          <p id="historia-plaza" data-t="test">Al probar el juego, el Pelegrí chocó con un muro bajo los arcos. Las fotos de Iván nos enseñaron cómo se unían los porches.</p>
+          <button id="comparar" class="more"><span data-t="compare">Comparar las dos versiones</span><svg><use href="#arrow"/></svg></button>
+        </div>
+        <label class="sweep">
+          <input type="range" min="0" max="100" value="50" aria-label="Evolución de la plaza" data-a="progress">
+          <span class="grip"><svg viewBox="0 0 28 24"><path d="m9 7-5 5 5 5m10-10 5 5-5 5"/></svg></span>
+        </label>
+      </div>
+    </section>
+    <section id="niebla" data-length="1.6" aria-labelledby="truco">
+      <div class="scene">
+        <img class="back" data-src="faroles" alt="">
+        <img class="back foggy" data-src="niebla" alt="">
+        <div class="mist"></div><div class="shade"></div>
+        <div class="copy">
+          <p class="kicker" data-t="performance">Rendimiento</p>
+          <h2 id="truco"><span data-t="trick1">El truco de</span> <em data-t="trick2">la niebla.</em></h2>
+          <p data-t="perf">Cuando la niebla oculta una calle entera, el móvil deja de dibujar sus edificios. Así, el aliento de la víbria hace que el juego se mueva con más fluidez.</p>
+        </div>
+      </div>
+    </section>
+    <section id="comercio" data-length="1.48" aria-labelledby="negocio">
+      <div class="scene">
+        <img class="back" data-src="ramon" alt="">
+        <div class="shade"></div>
+        <div class="copy">
+          <p class="kicker" data-t="shops">Comercios de Vic</p>
+          <h2 id="negocio"><span data-t="store1">¿Tu negocio</span> <em data-t="store2">en Boira?</em></h2>
+          <p data-t="ramon">En la Llibreria Kritik, Ramon te regala una guía de comercios. Cuéntale a Iván qué encontraría el Pelegrí al entrar en tu local de Vic.</p>
+          <div class="contact">
+            <a href="mailto:ivan@MnLabs.ai?subject=Mi%20negocio%20en%20Boira" class="write"><svg><use href="#email"/></svg><span data-t="write">Escribir a Iván</span></a>
+            <a href="mailto:ivan@MnLabs.ai">ivan@MnLabs.ai</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="jugar" aria-label="Jugar" data-a="play">
+      <div class="scene">
+        <img class="back" data-src="cierre" alt=""><div class="mist"></div><div class="shade"></div>
+        <div class="copy intro">
+          <img class="signature" src="logo.svg" alt="Boira · Vic" width="484" height="348">
+          <div class="intro-text">
+            <h2 class="motto" data-t="ready">La ciudad te espera.</h2>
+            <p class="note" data-t="install">Gratis en tu navegador. Sin instalar nada.</p>
+            <a class="play" data-t="play" href="https://game.boiravic.cat/">Jugar</a>
+            <a class="studio" href="https://mnlabs.ai/" target="_blank" rel="noopener">
+              <span data-t="by">Hecho por</span>
+              <img data-src="mnlabs" width="1040" height="136" decoding="async" alt="MnLabs">
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </div>
+        </div>
+        <a class="credit" href="creditos.txt" target="_blank" rel="noopener" data-t="sources">Datos y créditos</a>
+      </div>
+    </section>
+  </main>
+  <dialog id="detalle" aria-labelledby="titulo-detalle">
+    <button class="close" aria-label="Cerrar" data-a="close" autofocus><svg><use href="#close"/></svg></button>
+    <div class="dialog-body">
+      <h2 id="titulo-detalle"></h2>
+      <p class="detail-note"></p>
+      <div class="compare">
+        <figure><img alt=""><figcaption><em data-t="before">Antes</em><span data-t="distance1">1,66 m de fondo en el modelo</span></figcaption></figure>
+        <figure><img alt=""><figcaption><em data-t="after">Después</em><span data-t="distance2">4,59 m de fondo en el modelo</span></figcaption></figure>
+      </div>
+      <a class="play" data-t="play" href="https://game.boiravic.cat/">Jugar</a>
+    </div>
+  </dialog>
+  <noscript><style>
+    header nav, .toggle, .languages, #sonido, #comparar, .sweep, #vic, #proyecto, .steps {display:none!important}
+    header {width:auto!important} section:not(#inicio):not(#leyenda):not(#comercio):not(#jugar){display:none}
+    #comercio .back {content:url(imagenes/ramon.webp)} #leyenda .back {content:url(imagenes/vibria.webp)}
+    .studio img {content:url(imagenes/mnlabs.webp)} #jugar .back {content:url(imagenes/cierre.webp)}
+  </style></noscript>
+</body>
 </html>
