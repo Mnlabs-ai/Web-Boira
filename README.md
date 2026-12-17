@@ -2,7 +2,7 @@
 
 Portada de Boira, el juego de MnLabs ambientado en el casco antiguo de Vic: logo, lema y un botón **Jugar** que lleva al juego. En catalán, castellano e inglés.
 
-Está en **https://boiragame.com** y **https://boiravic.cat**, servida desde el VPS del juego: cada pocos minutos el VPS descarga los cambios de este repositorio y se ven al momento (ver `deploy/poner-dominios.sh` y `deploy/vigilar.sh` en el repositorio del juego). Es una web estática: no se compila, se sirven los archivos tal cual.
+Está en **https://boiravic.cat**, servida desde el VPS del juego: cada pocos minutos el VPS descarga los cambios de este repositorio y se ven al momento (ver `deploy/poner-dominios.sh` y `deploy/vigilar.sh` en el repositorio del juego). Es una web estática: no se compila, se sirven los archivos tal cual.
 
 La carpeta `.github` la añadió IONOS Deploy Now, con el que se publicó al principio en una dirección provisional.
 
@@ -15,7 +15,7 @@ La carpeta `.github` la añadió IONOS Deploy Now, con el que se publicó al pri
 
 ## A dónde lleva el botón Jugar
 
-Al juego en `game.` del mismo dominio: desde boiragame.com a **https://game.boiragame.com** y desde boiravic.cat a **https://game.boiravic.cat**. Lo decide un pequeño script al final de `index.html`. Desde otra dirección (la provisional de Deploy Now o la IP), lleva a la IP del VPS, `http://31.70.89.40`.
+Al juego, en **https://game.boiravic.cat** (el `game.` del dominio por el que se entra). Lo decide un pequeño script al final de `index.html`. Desde otra dirección (la provisional de Deploy Now o la IP), lleva a la IP del VPS, `http://31.70.89.40`.
 
 ## Cambiar los textos
 
