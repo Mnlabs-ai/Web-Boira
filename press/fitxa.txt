@@ -1,0 +1,70 @@
+BOIRA · FITXA
+
+Títol: Boira
+Estudi: MnLabs
+Direcció: Ivan Monells
+Gènere: acció en tercera persona, de tipus souls, amb ambientació de fantasia fosca
+Plataforma: navegador, al mòbil i a l'ordinador. Sense instal·lació
+Preu: gratuït
+Idiomes: català, castellà i anglès
+Jugadors: 1
+Durada: uns 90 minuts la ruta principal
+Escenari: el nucli antic de Vic, unes 14 hectàrees en 8 zones, amb 70 indrets reals documentats
+Dades de la ciutat: OpenStreetMap, Cadastre i relleu LiDAR de l'ICGC
+Personatges: 40 models, entre veïns, criatures, caps i gegants
+Equip: tres persones de MnLabs, en una setmana intensiva
+Codi: escrit amb IA, amb Claude Code i Codex
+Data de llançament: [pendent]
+Jugar: game.boiravic.cat
+Web: boiravic.cat
+Contacte de premsa: Ivan Monells, ivan@MnLabs.ai
+
+En una frase: un joc d'acció curt en què recorres el nucli antic de Vic, cobert per l'alè d'una víbria que dorm sota la ciutat, fins a pujar al campanar de la Catedral i tornar-la a adormir amb les campanes.
+
+
+BOIRA · FICHA
+
+Título: Boira
+Estudio: MnLabs
+Dirección: Ivan Monells
+Género: acción en tercera persona, de tipo souls, con ambientación de fantasía oscura
+Plataforma: navegador, en el móvil y en el ordenador. Sin instalación
+Precio: gratuito
+Idiomas: catalán, castellano e inglés
+Jugadores: 1
+Duración: unos 90 minutos la ruta principal
+Escenario: el casco antiguo de Vic, unas 14 hectáreas en 8 zonas, con 70 lugares reales documentados
+Datos de la ciudad: OpenStreetMap, Catastro y relieve LiDAR del ICGC
+Personajes: 40 modelos, entre vecinos, criaturas, jefes y gigantes
+Equipo: tres personas de MnLabs, en una semana intensiva
+Código: escrito con IA, con Claude Code y Codex
+Fecha de lanzamiento: [pendiente]
+Jugar: game.boiravic.cat
+Web: boiravic.cat
+Contacto de prensa: Ivan Monells, ivan@MnLabs.ai
+
+En una frase: un juego de acción corto en el que recorres el casco antiguo de Vic, cubierto por el aliento de una víbria que duerme bajo la ciudad, hasta subir al campanario de la Catedral y volver a dormirla con las campanas.
+
+
+BOIRA · FACT SHEET
+
+Title: Boira
+Studio: MnLabs
+Director: Ivan Monells
+Genre: third-person, souls-like action game with a dark fantasy setting
+Platform: mobile and desktop browsers. No download needed
+Price: free
+Languages: Catalan, Spanish and English
+Players: 1
+Length: about 90 minutes for the main route
+Setting: the old town of Vic, about 14 hectares across 8 areas, with 70 documented real places
+City data: OpenStreetMap, Spanish cadastral records and ICGC LiDAR elevation data
+Characters: 40 models, including townsfolk, creatures, bosses and giants
+Team: three people at MnLabs, in one intensive week
+Code: written with AI, using Claude Code and Codex
+Release date: [to be confirmed]
+Play: game.boiravic.cat
+Website: boiravic.cat
+Press contact: Ivan Monells, ivan@MnLabs.ai
+
+In one sentence: a short action game in which you explore the old town of Vic, covered by the breath of a dragon sleeping beneath the city, until you climb the Cathedral bell tower and ring the bells to put her back to sleep.

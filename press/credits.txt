@@ -1,0 +1,23 @@
+BOIRA · CRÈDITS
+
+Un joc de MnLabs
+
+Direcció, llum i so: Ivan Monells
+Jugabilitat i sistemes: Cris [cognom pendent]
+Ciutat i personatges: Àlex [cognom pendent]
+Codi: escrit amb IA, amb Claude Code i Codex
+Motor del joc: Babylon.js
+
+Dades de la ciutat
+Carrers: © col·laboradors d'OpenStreetMap (ODbL), https://www.openstreetmap.org/copyright
+Edificis: geometries derivades de la Dirección General del Catastro
+Relleu: LiDARCAT v02 © Institut Cartogràfic i Geològic de Catalunya (ICGC), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Les dades s'han simplificat i reprojectat per representar-les al joc.
+
+Imatges d'aquest kit
+Les captures, les il·lustracions i els logotips són de MnLabs. Es poden publicar citant «Imatge: MnLabs».
+Les il·lustracions del pròleg i del títol s'han fet amb IA.
+Les imatges «Vic real contra Boira» (20, 21 i 22) combinen una foto de Wikimedia Commons amb una captura del joc. La foto és de l'autor que indica el peu i té llicència CC BY-SA 4.0, i per això la composició també es publica sota CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). En publicar-les, cal citar el crèdit complet del peu.
+  20, Casa Besalú: foto de Martinge636, https://commons.wikimedia.org/wiki/File:Casa_Besal%C3%BA_(Vic).jpg
+  21, Catedral: foto d'Enric, https://commons.wikimedia.org/wiki/File:046_Catedral_de_Sant_Pere_(Vic),_fa%C3%A7ana_oest,_pl._de_la_Catedral_1.jpg
+  22, Pont de Queralt: foto d'Enric, https://commons.wikimedia.org/wiki/File:09_Pont_de_Queralt,_sobre_el_M%C3%A8der_(Vic),_cara_oest.jpg

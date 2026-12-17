@@ -1,0 +1,114 @@
+BOIRA · PEUS DE FOTO
+
+Cada imatge porta el peu i el crèdit també dins del fitxer (metadades XMP).
+Totes fan 1.920 px d'amplada o més.
+
+01-portada.jpg (1920 × 1080 px)
+CA: El Pelegrí entra a Vic pel Pont de Queralt. Imatge de portada de boiravic.cat. Imatge: MnLabs
+ES: El Pelegrí entra en Vic por el Pont de Queralt. Imagen de portada de boiravic.cat. Imagen: MnLabs
+EN: The Pelegrí enters Vic over the Pont de Queralt. Cover image from boiravic.cat. Image: MnLabs
+
+02-il-lustracio-titol.jpg (1920 × 880 px)
+CA: La Catedral de Sant Pere i el nucli antic de Vic sota la boira. Il·lustració de la pantalla de títol, feta amb IA a partir d'una captura del joc. Imatge: MnLabs
+ES: La Catedral de Sant Pere y el casco antiguo de Vic bajo la niebla. Ilustración de la pantalla de título, hecha con IA a partir de una captura del juego. Imagen: MnLabs
+EN: Vic Cathedral and the old town under the mist. Title screen illustration, made with AI from an in-game screenshot. Image: MnLabs
+
+03-partida-pont-de-queralt.jpg (1920 × 1080 px)
+CA: El Pelegrí segueix la riba del Mèder fins al Pont de Queralt, entre la boira. Captura de partida. Imatge: MnLabs
+ES: El Pelegrí sigue la orilla del Mèder hasta el Pont de Queralt, entre la niebla. Captura de partida. Imagen: MnLabs
+EN: The Pelegrí follows the bank of the Mèder towards the Pont de Queralt, through the mist. Gameplay screenshot. Image: MnLabs
+
+04-partida-capita.jpg (1920 × 1080 px)
+CA: Combat amb el Capità del Portal, que barra el pas al Pelegrí. Captura de partida. Imatge: MnLabs
+ES: Combate con el Capità del Portal, que cierra el paso al Pelegrí. Captura de partida. Imagen: MnLabs
+EN: Fighting the Capità del Portal, who blocks the Pelegrí's way. Gameplay screenshot. Image: MnLabs
+
+05-partida-placa-major.jpg (1920 × 1080 px)
+CA: La Plaça Major, amb les parades del mercat. Aquí la boira s'obre. Captura de partida. Imatge: MnLabs
+ES: La Plaça Major, con los puestos del mercado. Aquí la niebla se abre. Captura de partida. Imagen: MnLabs
+EN: Plaça Major and its market stalls, where the mist lifts. Gameplay screenshot. Image: MnLabs
+
+06-partida-mapa.jpg (1920 × 1080 px)
+CA: El mapa de Vic. El segell de la campana marca el pròxim destí i les flames, les capelletes enceses. Captura de partida. Imatge: MnLabs
+ES: El mapa de Vic. El sello de la campana marca el próximo destino y las llamas, las capelletes encendidas. Captura de partida. Imagen: MnLabs
+EN: The map of Vic. The bell seal marks the next destination and the flames show the shrines already lit. Gameplay screenshot. Image: MnLabs
+
+07-partida-llibreria-kritik.jpg (1920 × 1080 px)
+CA: A la Llibreria Kritik, en Ramon dona al Pelegrí una guia de comerços de Vic. Captura de partida. Imatge: MnLabs
+ES: En la Llibreria Kritik, Ramon da al Pelegrí una guía de comercios de Vic. Captura de partida. Imagen: MnLabs
+EN: At Llibreria Kritik, Ramon gives the Pelegrí a guide to local shops in Vic. Gameplay screenshot. Image: MnLabs
+
+08-partida-catedral.jpg (1920 × 1080 px)
+CA: Dins de la Catedral de Sant Pere, dos enemics flanquegen el Pelegrí i una figura daurada avança per la nau. Captura de partida. Imatge: MnLabs
+ES: En la Catedral de Sant Pere, dos enemigos flanquean al Pelegrí y una figura dorada avanza por la nave. Captura de partida. Imagen: MnLabs
+EN: Inside Sant Pere Cathedral, two enemies flank the Pelegrí as a golden figure strides down the nave. Gameplay screenshot. Image: MnLabs
+
+09-partida-descans.jpg (1920 × 1080 px)
+CA: Un descans a la capelleta de la torre, abans de pujar al campanar. Captura de partida. Imatge: MnLabs
+ES: Un descanso en la capelleta de la torre, antes de subir al campanario. Captura de partida. Imagen: MnLabs
+EN: A rest at the tower shrine before climbing to the belfry. Gameplay screenshot. Image: MnLabs
+
+10-partida-la-boira.jpg (1920 × 1080 px)
+CA: La Boira treu el cap entre els arcs del campanar. Per atordir-la, cal picar les campanes. Captura de partida. Imatge: MnLabs
+ES: Boira asoma entre los arcos del campanario. Para aturdirla, hay que golpear las campanas. Captura de partida. Imagen: MnLabs
+EN: Boira peers through the arches of the belfry. Ringing the bells stuns her. Gameplay screenshot. Image: MnLabs
+
+11-escenari-pont-de-queralt.jpg (1920 × 1080 px)
+CA: Al peu del Pont de Queralt, on comença el joc. Escenari sense interfície. Imatge: MnLabs
+ES: Al pie del Pont de Queralt, donde empieza el juego. Escenario sin interfaz. Imagen: MnLabs
+EN: At the foot of the Pont de Queralt, where the game begins. Scenery without interface. Image: MnLabs
+
+12-escenari-casa-de-la-ciutat.jpg (1920 × 1080 px)
+CA: Un gegant al costat de la porxada de la Casa de la Ciutat, a la Plaça Major. Escenari sense interfície. Imatge: MnLabs
+ES: Un gigante junto a los soportales de la Casa de la Ciutat, en la Plaça Major. Escenario sin interfaz. Imagen: MnLabs
+EN: A giant beside the arcade of the Casa de la Ciutat, on Plaça Major. Scenery without interface. Image: MnLabs
+
+13-escenari-temple-roma.jpg (1920 × 1080 px)
+CA: El Temple Romà. Al joc, a sota hi dorm la víbria. Escenari sense interfície. Imatge: MnLabs
+ES: El Temple Romà. En el juego, debajo duerme la víbria. Escenario sin interfaz. Imagen: MnLabs
+EN: The Roman Temple. In the game, the dragon sleeps beneath it. Scenery without interface. Image: MnLabs
+
+14-escenari-catedral-murals-de-sert.jpg (1920 × 1080 px)
+CA: La nau de la Catedral de Sant Pere, amb els murals de Josep Maria Sert i les bastides. Escenari sense interfície. Imatge: MnLabs
+ES: La nave de la Catedral de Sant Pere, con los murales de Josep Maria Sert y los andamios. Escenario sin interfaz. Imagen: MnLabs
+EN: The nave of Sant Pere Cathedral, with Josep Maria Sert's murals and scaffolding. Scenery without interface. Image: MnLabs
+
+15-escenari-catedral-facana.jpg (2560 × 1440 px)
+CA: La façana de la Catedral de Vic, a la plaça de la Catedral, amb el Pelegrí al davant. Imatge: MnLabs
+ES: La fachada de la Catedral de Vic, en la plaça de la Catedral, con el Pelegrí delante. Imagen: MnLabs
+EN: The façade of Vic Cathedral, on the plaça de la Catedral, with the Pelegrí in front. Image: MnLabs
+
+16-il-lustracio-proleg-pelegri.jpg (1920 × 880 px)
+CA: El Pelegrí davant del Pont de Queralt i les Adoberies. Il·lustració del pròleg, feta amb IA. Imatge: MnLabs
+ES: El Pelegrí ante el Pont de Queralt y les Adoberies. Ilustración del prólogo, hecha con IA. Imagen: MnLabs
+EN: The Pelegrí before the Pont de Queralt and les Adoberies. Prologue illustration, made with AI. Image: MnLabs
+
+17-il-lustracio-proleg-vibria.jpg (1920 × 880 px)
+CA: L'esquena de la víbria surt del llit del Mèder i el seu alè es fa boira. Il·lustració del pròleg, feta amb IA. Imatge: MnLabs
+ES: El lomo de la víbria emerge del lecho del Mèder y su aliento se vuelve niebla. Ilustración del prólogo, hecha con IA. Imagen: MnLabs
+EN: The dragon's back rises from the Mèder riverbed and her breath turns to mist. Prologue illustration, made with AI. Image: MnLabs
+
+18-il-lustracio-proleg-placa-major.jpg (1920 × 880 px)
+CA: Els veïns es queden immòbils sota les porxades de la Plaça Major. Il·lustració del pròleg, feta amb IA. Imatge: MnLabs
+ES: Los vecinos se quedan inmóviles bajo los soportales de la Plaça Major. Ilustración del prólogo, hecha con IA. Imagen: MnLabs
+EN: Townsfolk stand frozen beneath the arcades of Plaça Major. Prologue illustration, made with AI. Image: MnLabs
+
+19-casa-costa-abans-i-despres.jpg (2384 × 1008 px)
+CA: Abans i després, a la porxada de Casa Costa. A la primera prova, el Pelegrí topava amb un mur sota els arcs (esquerra). Amb les fotos del lloc es va ampliar el fons de la porxada d'1,66 a 4,59 m i ja s'hi podia passar (dreta). Imatge: MnLabs
+ES: Antes y después, en los soportales de Casa Costa. En la primera prueba, el Pelegrí chocaba con un muro bajo los arcos (izquierda). Con las fotos del lugar se amplió el fondo del porche de 1,66 a 4,59 m y ya se podía pasar (derecha). Imagen: MnLabs
+EN: Before and after, under the Casa Costa arcade. In the first playtest the Pelegrí hit a wall beneath the arches (left). Using photos of the site, the arcade was deepened from 1.66 to 4.59 m so he could walk through (right). Image: MnLabs
+
+20-vic-real-placa-major.jpg (2180 × 1280 px)
+CA: Vic real contra Boira: la Casa Besalú, a la plaça Major. A l'esquerra, la foto; a la dreta, el mateix edifici al joc. Foto: Martinge636, CC BY-SA 4.0, Wikimedia Commons. Imatge del joc: MnLabs. Composició sota CC BY-SA 4.0.
+ES: Vic real contra Boira: la Casa Besalú, en la plaça Major. A la izquierda, la foto; a la derecha, el mismo edificio en el juego. Foto: Martinge636, CC BY-SA 4.0, Wikimedia Commons. Imagen del juego: MnLabs. Composición bajo CC BY-SA 4.0.
+EN: Real Vic vs. Boira: Casa Besalú, on the Plaça Major. Left, the photo; right, the same building in the game. Photo: Martinge636, CC BY-SA 4.0, Wikimedia Commons. Game image: MnLabs. Composite licensed CC BY-SA 4.0.
+
+21-vic-real-catedral.jpg (2576 × 960 px)
+CA: Vic real contra Boira: la façana de la Catedral. A l'esquerra, la foto; a la dreta, el joc. Foto: Enric, CC BY-SA 4.0, Wikimedia Commons. Imatge del joc: MnLabs. Composició sota CC BY-SA 4.0.
+ES: Vic real contra Boira: la fachada de la Catedral. A la izquierda, la foto; a la derecha, el juego. Foto: Enric, CC BY-SA 4.0, Wikimedia Commons. Imagen del juego: MnLabs. Composición bajo CC BY-SA 4.0.
+EN: Real Vic vs. Boira: the Cathedral façade. Left, the photo; right, the game. Photo: Enric, CC BY-SA 4.0, Wikimedia Commons. Game image: MnLabs. Composite licensed CC BY-SA 4.0.
+
+22-vic-real-pont-de-queralt.jpg (2576 × 960 px)
+CA: Vic real contra Boira: la cara oest del Pont de Queralt, des de la riba nord del Mèder. A l'esquerra, la foto; a la dreta, el joc. Foto: Enric, CC BY-SA 4.0, Wikimedia Commons. Imatge del joc: MnLabs. Composició sota CC BY-SA 4.0.
+ES: Vic real contra Boira: la cara oeste del Pont de Queralt, desde la orilla norte del Mèder. A la izquierda, la foto; a la derecha, el juego. Foto: Enric, CC BY-SA 4.0, Wikimedia Commons. Imagen del juego: MnLabs. Composición bajo CC BY-SA 4.0.
+EN: Real Vic vs. Boira: the west face of the Pont de Queralt, seen from the north bank of the Mèder. Left, the photo; right, the game. Photo: Enric, CC BY-SA 4.0, Wikimedia Commons. Game image: MnLabs. Composite licensed CC BY-SA 4.0.

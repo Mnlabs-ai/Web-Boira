@@ -1,0 +1,35 @@
+NOTA DE PREMSA
+
+[Vic, data de publicació pendent]
+
+MnLabs presenta Boira, un joc d'acció ambientat al nucli antic de Vic
+
+El primer videojoc de la consultora d'intel·ligència artificial MnLabs es juga de franc al navegador, en català, castellà i anglès. Tres persones el van fer en una setmana intensiva, amb la IA escrivint el codi.
+
+Sota Vic dorm una víbria que es diu Boira. La nit de la Candelera van callar les campanes que la mantenien adormida, i el seu alè, la boira, va cobrir els carrers. Qui el respira massa temps oblida qui és. Amb aquest punt de partida, Boira proposa recórrer el nucli antic de Vic en la pell d'un pelegrí que entra a la ciutat pel Pont de Queralt i que ha de pujar al campanar de la Catedral per tornar a fer sonar les campanes.
+
+Boira és un joc d'acció en 3D, en tercera persona i de fantasia fosca, inspirat en els jocs de tipus souls. Es juga al navegador, tant al mòbil com a l'ordinador, i no cal instal·lar res: n'hi ha prou d'entrar a game.boiravic.cat. La ruta principal dura uns 90 minuts.
+
+Una Vic que es reconeix
+
+La ciutat del joc surt de dades reals. Els carrers es van traçar amb OpenStreetMap, la forma de les cases ve del Cadastre i el relleu, de les dades LiDAR de l'Institut Cartogràfic i Geològic de Catalunya. Sobre aquesta base, l'equip hi va afegir teulades, façanes i fanals, i va documentar 70 indrets de la ciutat, com la Plaça Major, la Catedral de Sant Pere, el Temple Romà o el Pont de Queralt. La víbria és ficció, però la ciutat partida, la llegenda d'Hèrcules i el terratrèmol que hi apareixen són reals.
+
+Fet amb IA
+
+A MnLabs, tres persones es van dedicar a Boira durant una setmana intensiva. L'equip va dissenyar l'aventura i va provar cada canvi jugant, mentre la IA escrivia el codi amb Claude Code i Codex. Cap línia de codi no es va escriure a mà. El joc reuneix 40 models de personatges, entre veïns, criatures, caps i gegants.
+
+La boira també té una funció tècnica. Quan amaga un carrer sencer, el mòbil deixa de dibuixar-ne els edificis, i així el joc es manté fluid.
+
+Els comerços de Vic, dins del joc
+
+A la Llibreria Kritik, en Ramon regala al pelegrí una guia de comerços. MnLabs convida els comerços de Vic a explicar què hi trobaria el pelegrí si entrés al seu local, per incorporar-los al joc. Ho poden fer des de boiravic.cat.
+
+[Cita d'Ivan Monells, director de Boira i de MnLabs: pendent]
+
+Sobre MnLabs
+
+MnLabs és una consultora d'IA dirigida per Ivan Monells. Ofereix formació executiva i a mida, auditoria d'IA, automatització de processos, desenvolupament de programari d'IA a mida i contingut audiovisual amb IA. Treballa sobretot amb Microsoft, Claude i ChatGPT. Boira és el seu primer videojoc.
+
+Jugar: game.boiravic.cat
+Kit de premsa: boiravic.cat/press
+Contacte de premsa: Ivan Monells, ivan@MnLabs.ai

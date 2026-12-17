@@ -1,7 +1,7 @@
 import { inicial, traducirPagina, urlJuego } from '../idiomas.js'
 
-// Cuando esté publicado, indicar aquí el archivo relativo a /press/ o su URL.
-const archivo = ''
+// Kit de prensa, relativo a /press/ o como URL. Vacío, la página muestra el aviso de preparación.
+const archivo = 'boira-press-kit.zip'
 
 traducirPagina(inicial())
 document.title = 'Boira · ' + document.querySelector('h1').textContent

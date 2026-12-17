@@ -24,7 +24,7 @@ El servidor de [boiravic.cat](https://boiravic.cat/) recoge los cambios de la ra
 | `#juego` | Ocho capturas de la partida. El puente, el duelo con el Capità, la Plaça Major, el mapa, la Llibreria Kritik, la nave de la catedral, el descanso en la torre y Boira en el campanario |
 | `#proyecto` · `#plaza` · `#niebla` | El equipo, la producción con IA, la corrección de Casa Costa y el rendimiento en el móvil |
 | `#comercio` · `#jugar` | La Llibreria Kritik, el contacto con Iván, el cierre animado, el juego y MnLabs |
-| `/press/` | Ficha de prensa en página independiente y acceso al kit cuando esté disponible |
+| `/press/` | Ficha de prensa en página independiente y descarga del kit de prensa |
 
 La cabecera mantiene el botón **Jugar** durante todo el recorrido. Los enlaces de juego usan `https://game.boiravic.cat/` o `https://game.boiragame.com/` según el dominio. En local y en direcciones provisionales se usa la primera dirección. La invitación a comercios abre el cliente de correo con el asunto y el mensaje en el idioma seleccionado. El visitante decide si envía el mensaje.
 
@@ -39,7 +39,8 @@ Para verificar la carga, abre la pestaña Red del navegador con la caché desact
 ## Edición
 
 - `index.html` contiene las secciones, los textos en castellano y los controles. `idiomas.js` contiene las traducciones, los textos dinámicos y el correo. Las claves `data-t` se aplican al texto y las claves `data-a` a las etiquetas accesibles.
-- La ficha de prensa vive en `press/`. Cuando el kit esté listo, indica la ruta del ZIP en la constante `archivo` de `press/press.js`. Por ejemplo, si el archivo está en `press/boira.zip`, escribe `'boira.zip'`. Al hacerlo, el botón de descarga sustituye al aviso de preparación en los tres idiomas.
+- La ficha de prensa vive en `press/`. La constante `archivo` de `press/press.js` apunta a `boira-press-kit.zip`; si se vacía, vuelve el aviso de preparación en los tres idiomas.
+- El kit de prensa reúne en `press/` la nota (`nota-de-premsa.txt` y su PDF), la ficha en tres idiomas (`fitxa.txt`), los créditos (`credits.txt`), los pies de foto (`peus-de-foto.txt`), las imágenes en JPG de 1.920 px o más en `imatges/` y los logos en SVG y PNG transparente en `logos/`. Cada JPG lleva el pie y «Imatge: MnLabs» en sus metadatos. Tras cambiar la nota o cualquier archivo del kit, ejecuta `node scripts/preparar-premsa.mjs` desde la raíz: regenera el PDF de la nota y el ZIP.
 - `boira.css` define las vistas, la niebla, el recorrido por Vic y el modo de movimiento reducido. `data-length` en cada sección indica la distancia de desplazamiento en alturas de pantalla.
 - `boira.js` coordina el desplazamiento nativo, la carga de recursos, el diálogo y el sonido. Se guardan las preferencias en `boira.web.idioma` y `boira.web.sonido`. La música está desactivada por defecto. Los antiguos enlaces a `#esquila` llevan directamente al mapa.
 - `escena.js` comparte un lienzo Three.js entre el puente, la leyenda, el mapa, el paseo y el cierre. El avance y el retroceso controlan la apertura de la niebla. Las tres fases del mapa usan geometría 3D. Si falta WebGL2, el visitante prefiere reducir el movimiento o tiene activado el ahorro de datos, el mapa conserva las tres vistas en imágenes.
