@@ -21,20 +21,25 @@ El servidor de [boiravic.cat](https://boiravic.cat/) recoge los cambios de la ra
 | `#inicio` · `#leyenda` | El Pont de Queralt y la leyenda de la víbria. Al bajar, la niebla se abre sobre las calles de Vic |
 | `#mapa` | Calles de OpenStreetMap, edificios del Catastro sobre el relieve del ICGC y acabado de Vic |
 | `#vic` | Paseo por el Pont de Queralt, la Catedral de Sant Pere, el Temple Romà y la Plaça Major |
+| `#juego` | Ocho capturas de la partida. El puente, el duelo con el Capità, la Plaça Major, el mapa, la Llibreria Kritik, la nave de la catedral, el descanso en la torre y Boira en el campanario |
 | `#proyecto` · `#plaza` · `#niebla` | El equipo, la producción con IA, la corrección de Casa Costa y el rendimiento en el móvil |
 | `#comercio` · `#jugar` | La Llibreria Kritik, el contacto con Iván, el cierre animado, el juego y MnLabs |
+| `/press/` | Ficha de prensa en página independiente y acceso al kit cuando esté disponible |
 
 La cabecera mantiene el botón **Jugar** durante todo el recorrido. Los enlaces de juego usan `https://game.boiravic.cat/` o `https://game.boiragame.com/` según el dominio. En local y en direcciones provisionales se usa la primera dirección. La invitación a comercios abre el cliente de correo con el asunto y el mensaje en el idioma seleccionado. El visitante decide si envía el mensaje.
 
 ## Primera visita
 
-La imagen del puente, los textos y la cabecera se muestran antes de iniciar WebGL2. La pista de desplazamiento desaparece en cuanto el visitante baja. La leyenda y el mapa se preparan durante el recorrido. Los modelos del río se descargan con la ciudad. El vídeo de la plaza conserva su resolución original y admite peticiones por rangos. En servidores sin esa opción se utiliza una copia temporal del MP4 completo.
+La imagen del puente, los textos y la cabecera se muestran antes de iniciar WebGL2. El gesto de desplazamiento se oculta al bajar. Tras siete segundos de pausa reaparece con una indicación para ratón o pantalla táctil. Permanece oculto al abrir menús o diálogos y en el cierre.
 
-Para verificar la carga, abre la pestaña Red del navegador con la caché desactivada, recarga la raíz sin ancla y espera en el puente hasta que el personaje se mueva. Comprueba que aún no se han solicitado el vídeo, el sonido, la víbria, la ciudad ni los modelos de las orillas. Con ahorro de datos o movimiento reducido tampoco se deben descargar los modelos de portada.
+La leyenda y el mapa se preparan durante el recorrido. Los modelos del río se descargan con la ciudad. Al acercarse a El juego, la galería carga las ocho miniaturas de `imagenes/mini-*.webp` y la captura seleccionada de `imagenes/partida-*.webp` en 1920 × 1080. También anticipa las capturas contiguas si el navegador permite usar datos. El visor reutiliza las imágenes grandes. La clave `data-shot` identifica cada pareja de archivos. El vídeo de la plaza conserva su resolución original y admite peticiones por rangos. En servidores sin esa opción se utiliza una copia temporal del MP4 completo.
+
+Para verificar la carga, abre la pestaña Red del navegador con la caché desactivada, recarga la raíz sin ancla y espera en el puente hasta que el personaje se mueva. Comprueba que aún no se han solicitado la galería, el vídeo, el sonido, la víbria, la ciudad ni los modelos de las orillas. Con ahorro de datos o movimiento reducido tampoco se deben descargar los modelos de portada.
 
 ## Edición
 
 - `index.html` contiene las secciones, los textos en castellano y los controles. `idiomas.js` contiene las traducciones, los textos dinámicos y el correo. Las claves `data-t` se aplican al texto y las claves `data-a` a las etiquetas accesibles.
+- La ficha de prensa vive en `press/`. Cuando el kit esté listo, indica la ruta del ZIP en la constante `archivo` de `press/press.js`. Por ejemplo, si el archivo está en `press/boira.zip`, escribe `'boira.zip'`. Al hacerlo, el botón de descarga sustituye al aviso de preparación en los tres idiomas.
 - `boira.css` define las vistas, la niebla, el recorrido por Vic y el modo de movimiento reducido. `data-length` en cada sección indica la distancia de desplazamiento en alturas de pantalla.
 - `boira.js` coordina el desplazamiento nativo, la carga de recursos, el diálogo y el sonido. Se guardan las preferencias en `boira.web.idioma` y `boira.web.sonido`. La música está desactivada por defecto. Los antiguos enlaces a `#esquila` llevan directamente al mapa.
 - `escena.js` comparte un lienzo Three.js entre el puente, la leyenda, el mapa, el paseo y el cierre. El avance y el retroceso controlan la apertura de la niebla. Las tres fases del mapa usan geometría 3D. Si falta WebGL2, el visitante prefiere reducir el movimiento o tiene activado el ahorro de datos, el mapa conserva las tres vistas en imágenes.
@@ -43,6 +48,8 @@ Para verificar la carga, abre la pestaña Red del navegador con la caché desact
 - `imagenes/`, `fuentes/` y `sonido/` contienen los medios. `creditos.txt` recoge las fuentes de datos y licencias.
 
 ## Comprobar un cambio
+
+Espera siete segundos en la portada y en el mapa. Comprueba que el aviso se retire al continuar. En El juego, recorre las ocho capturas en ambos sentidos, usa las miniaturas, abre el visor, prueba el zoom y cambia de captura con las flechas o con un gesto horizontal. Cierra con Escape. Comprueba que Press conserve el idioma y que el enlace de descarga solo aparezca cuando haya archivo.
 
 Prueba la portada y los enlaces directos en horizontal y vertical. Desde la leyenda, baja despacio y comprueba que la niebla se abra directamente sobre el plano y vuelva a cubrirlo al subir. Recorre el mapa con el desplazamiento y los tres botones. Comprueba el paseo en ambas direcciones y salta entre las cuatro paradas con los controles bajo cada nombre. Arrastra el control del vídeo de la plaza, compruébalo con las flechas y abre la comparación de Casa Costa. Ciérrala con Escape. Repite con movimiento reducido y comprueba el idioma después de recargar. Verifica los enlaces del juego, el correo y MnLabs antes de publicar.
 

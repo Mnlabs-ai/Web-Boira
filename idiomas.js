@@ -1,10 +1,52 @@
 // El castellano está en el HTML. Cada fila añade catalán e inglés.
 const idiomas = {
+  keepScrolling: ["Fes scroll", "Scroll down"],
+  swipeUp: ["Llisca cap amunt", "Swipe up"],
+  returnHome: ["Torna al web", "Back to site"],
+  pressKit: ["Kit de premsa", "Press kit"],
+  aboutGame: ["A Boira, un joc d’acció en 3D de MnLabs, el Pelegrí recorre els carrers de Vic per esbrinar per què han callat les campanes.", "In Boira, a 3D action game by MnLabs, the Pelegrí walks the streets of Vic to find out why the bells have fallen silent."],
+  studioName: ["Estudi", "Studio"],
+  platform: ["Plataforma", "Platform"],
+  browser: ["Navegador en mòbil i ordinador", "Mobile and desktop browsers"],
+  gameLanguages: ["Idiomes", "Languages"],
+  languages: ["Català, castellà i anglès", "Catalan, Spanish and English"],
+  pressSoon: ["Estem preparant el kit. El podràs descarregar aquí.", "We’re preparing the press kit. You’ll be able to download it here."],
+  pressDownload: ["Descarrega el kit", "Download press kit"],
   menu: ["Menú", "Menu"],
   nav: ["Recorregut", "Explore Boira"],
   legend: ["La llegenda", "The legend"],
   map: ["El mapa", "The map"],
   visit: ["Descobreix Vic", "Discover Vic"],
+  gameplay: ["El joc", "The game"],
+  cross: ["Travessa el Mèder.", "Cross the Mèder."],
+  pilgrim: ["Ets el Pelegrí. Per entrar a Vic, segueix la riba fins que vegis el Pont de Queralt entre la boira.", "You are the Pelegrí. To enter Vic, follow the riverbank until you spot the Pont de Queralt through the mist."],
+  battle: ["En guàrdia.", "On guard."],
+  market: ["La Plaça Major.", "Plaça Major."],
+  square: ["Entre les parades del mercat, la boira s’obre. Travessa la plaça i busca l’Escrivà davant de la Casa de la Ciutat.", "The mist lifts among the market stalls. Cross the square and look for the scribe outside the town hall."],
+  way: ["Traça la ruta.", "Find your way."],
+  mapTip: ["Obre el mapa per situar-te. El segell de la campana marca el pròxim destí i les flames indiquen les capelletes que has encès.", "Open the map to get your bearings. The bell seal marks your next destination. The flames show which shrines you’ve lit."],
+  nave: ["Sota la volta.", "Under the vault."],
+  ambush: ["La llum entra pels finestrals de Sant Pere. Dos enemics et flanquegen i una figura daurada avança per la nau.", "Light streams through the windows of Sant Pere. Two enemies flank you as a golden figure strides down the nave."],
+  rest: ["Un respir.", "Catch your breath."],
+  chapel: ["Abans de pujar al campanar, descansa a la capelleta. Recuperaràs la vida i reposaràs les racions de llonganissa.", "Rest at the shrine before climbing to the belfry. You’ll recover your health and replenish your supply of llonganissa."],
+  bells: ["Ressona el bronze.", "Ring the bells."],
+  dragon: ["La Boira treu el cap entre els arcs. Pica una campana quan brilli per atordir-la. Cadascuna només funciona un cop.", "Boira peers through the arches. Strike a glowing bell to stun her. Each bell works only once."],
+  captain: ["El Capità del Portal et barra el pas. Esquiva la seva estocada i ataca abans que aixequi l’escut.", "The Capità del Portal blocks your way. Dodge his thrust and strike before he raises his shield."],
+  bookshop: ["Entra a la Kritik.", "Step into Kritik."],
+  talk: ["En Ramon té un consell per a qui es perd per Vic. Parla amb ell a la llibreria i emporta’t la seva guia de comerços.", "Ramon has a tip for anyone who gets lost in Vic. Talk to him at the bookshop and pick up his guide to local shops."],
+  seeShot: ["Amplia la captura", "Enlarge screenshot"],
+  screenshots: ["Captures del joc", "Game screenshots"],
+  explore: ["Explora el Pont de Queralt", "Explore the Pont de Queralt"],
+  duel: ["Combat amb el Capità", "Fight the Capità"],
+  books: ["Visita a la Llibreria Kritik", "Visit Llibreria Kritik"],
+  marketShot: ["Mercat de la Plaça Major", "Market in Plaça Major"],
+  mapShot: ["Mapa de Vic", "Map of Vic"],
+  naveShot: ["Enemics a la Catedral de Sant Pere", "Enemies in Sant Pere Cathedral"],
+  towerShot: ["Descans a la torre", "Resting in the tower"],
+  bossShot: ["La Boira al campanar", "Boira at the belfry"],
+  expand: ["Amplia", "Enlarge"],
+  previousShot: ["Captura anterior", "Previous screenshot"],
+  nextShot: ["Captura següent", "Next screenshot"],
   made: ["Com s’ha fet", "Making of"],
   business: ["El teu negoci", "Your business"],
   lang: ["Idioma", "Language"],
@@ -69,6 +111,9 @@ const mensajes = {
   proof: ["Dos pruebas del juego desde el mismo punto. Fíjate en la puerta iluminada.", "Dues proves del joc des del mateix punt. Fixa’t en la porta il·luminada.", "Two playtests from the same spot. Look at the glowing doorway."],
 }
 
+const domain = location.hostname.replace(/^www\./, '')
+export const urlJuego = ['boiravic.cat','boiragame.com'].includes(domain) ? 'https://game.' + domain + '/' : 'https://game.boiravic.cat/'
+
 const key = 'boira.web.idioma'
 const locales = ['es', 'ca', 'en']
 let idioma
@@ -92,7 +137,7 @@ export function inicial() {
   return locales.includes(browser) ? browser : 'ca'
 }
 
-export function cambiar(locale) {
+export function traducirPagina(locale) {
   idioma = locale
   document.documentElement.lang = idioma
   const index = locales.indexOf(idioma)
@@ -100,6 +145,9 @@ export function cambiar(locale) {
     if (prop === 'ariaLabel') el.setAttribute('aria-label', opciones[index])
     else el.textContent = opciones[index]
   }
+}
+export function cambiar(locale) {
+  traducirPagina(locale)
   document.querySelector('#sonido').title = traduce('sound')
   document.querySelector('#idioma span').textContent = idioma.toUpperCase()
   for (const item of document.querySelectorAll('[data-lang]')) {

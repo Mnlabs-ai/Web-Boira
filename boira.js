@@ -1,4 +1,4 @@
-import { cambiar, inicial, traduce as t } from './idiomas.js'
+import { cambiar, inicial, traduce as t, urlJuego } from './idiomas.js'
 
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -11,9 +11,7 @@ function smooth(a, b, x) {
   const u = clamp((x-a)/(b-a))
   return u*u*(3-2*u)
 }
-const domain = location.hostname.replace(/^www\./, '')
-const game = ['boiravic.cat','boiragame.com'].includes(domain) ? 'https://game.' + domain : 'https://game.boiravic.cat'
-for (const a of all('.play')) a.href = game + '/'
+for (const a of all('.play')) a.href = urlJuego
 cambiar(inicial())
 
 // Los enlaces de sección funcionan también con el historial y un enlace directo.
@@ -141,7 +139,7 @@ let stop = -1
 
 function updateNavigation() {
   const chapter = chapters[current]
-  const section = ({leyenda:'leyenda',mapa:'mapa',vic:'vic',proyecto:'proyecto',plaza:'proyecto',niebla:'proyecto',comercio:'comercio'})[chapter.id]
+  const section = ({leyenda:'leyenda',mapa:'mapa',vic:'vic',juego:'juego',proyecto:'proyecto',plaza:'proyecto',niebla:'proyecto',comercio:'comercio'})[chapter.id]
   for (const a of all('#capitulos a')) {
     if (a.hash === '#' + section) a.setAttribute('aria-current','location')
     else a.removeAttribute('aria-current')
@@ -192,6 +190,132 @@ places.forEach((b,i) => b.addEventListener('click', () => {
   else walk(stops[i])
 }))
 
+// La rueda mueve la galería. Elegir una miniatura sitúa el recorrido en
+// esa captura, de modo que el siguiente gesto continúa desde la misma imagen.
+const gallery = $('#juego')
+const strip = $('.thumbnails')
+const captions = all('.shot-copy > div')
+const thumbs = all('.thumbnails button')
+const shots = thumbs.map(button => {
+  const preview = new Image(256,144)
+  preview.alt = ''
+  preview.dataset.src = 'mini-' + button.dataset.shot
+  button.append(preview)
+  const img = preview.cloneNode()
+  img.width = 1920
+  img.height = 1080
+  $('.screen').append(img)
+  return img
+})
+const viewer = $('#captura')
+const enlarged = viewer.querySelector('img')
+const viewport = $('.full-shot')
+const zoom = $('#captura .zoom')
+let selected = -1
+
+// Las ocho miniaturas dan una vista inmediata. Solo la captura elegida y
+// sus vecinas se sustituyen por la versión Full HD durante el recorrido.
+function loadShot(i) {
+  const img = shots[i]
+  if (!img || img.dataset.full) return
+  img.dataset.full = 'true'
+  img.fetchPriority = i === selected ? 'auto' : 'low'
+  img.src = 'imagenes/partida-' + thumbs[i].dataset.shot + '.webp'
+}
+
+function centerThumb() {
+  const button = thumbs[selected]
+  if (!button || strip.scrollWidth <= strip.clientWidth) return
+  const left = button.offsetLeft + (button.offsetWidth - strip.clientWidth) / 2
+  strip.scrollTo({left,behavior:reduced.matches ? 'instant' : 'smooth'})
+}
+
+function selectShot(i) {
+  if (selected === i) return
+  selected = i
+  loadShot(i)
+  if (!navigator.connection?.saveData) {
+    loadShot(i + 1)
+    loadShot(i - 1)
+  }
+  $('.shot-number').textContent = (i + 1) + ' / ' + shots.length
+  shots.forEach((img,j) => {
+    img.setAttribute('aria-hidden', i !== j)
+    captions[j].setAttribute('aria-hidden', i !== j)
+    thumbs[j].setAttribute('aria-pressed', i === j)
+  })
+  centerThumb()
+}
+function positionShot() {
+  const index = chapters.indexOf(gallery)
+  const p = (selected + .5) / shots.length
+  const top = positions[index] + p * (heights[index] - crosses[index])
+  window.scrollTo({top,behavior:'instant'})
+  displayY = scrollY
+  draw()
+}
+function setZoom(on, x = Number(thumbs[selected].dataset.focus ?? .5), y = .6) {
+  zoom.setAttribute('aria-pressed', on)
+  viewport.classList.toggle('zoomed', on)
+  if (on) {
+    viewport.scrollLeft = viewport.scrollWidth * x - viewport.clientWidth / 2
+    viewport.scrollTop = viewport.scrollHeight * y - viewport.clientHeight / 2
+  }
+}
+zoom.addEventListener('click', () => setZoom(!viewport.classList.contains('zoomed')))
+enlarged.addEventListener('click', e => {
+  setZoom(!viewport.classList.contains('zoomed'), e.offsetX / enlarged.width, e.offsetY / enlarged.height)
+})
+function showShot(i) {
+  const next = (i + shots.length) % shots.length
+  const changed = selected !== next
+  selectShot(next)
+  if (viewer.open) {
+    setZoom(false)
+    enlarged.src = shots[selected].src
+    enlarged.alt = thumbs[selected].getAttribute('aria-label')
+    $('.viewer-controls span').textContent = (selected + 1) + ' / ' + shots.length
+  }
+  if (animated && changed) positionShot()
+}
+function browseShots(p) {
+  if (selected < 0) return
+  const pos = p * shots.length
+  if (pos < selected - .025 || pos > selected + 1.025) {
+    selectShot(Math.min(shots.length - 1, Math.floor(pos)))
+  }
+}
+thumbs.forEach((button,i) => button.addEventListener('click', () => showShot(i)))
+for (const button of all('.screen,.expand')) button.addEventListener('click', () => {
+  viewer.showModal()
+  showShot(selected)
+})
+$('#captura .prev').addEventListener('click', () => showShot(selected - 1))
+$('#captura .next').addEventListener('click', () => showShot(selected + 1))
+viewer.addEventListener('click', e => {
+  if (e.target.closest('.dismiss') || e.target === viewer) viewer.close()
+})
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+  if (viewer.open ? e.target === viewport : !gallery.contains(e.target)) return
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+  e.preventDefault()
+  showShot(selected + (e.key === 'ArrowLeft' ? -1 : 1))
+  if (e.target.closest('.thumbnails')) thumbs[selected].focus({preventScroll:true})
+})
+for (const surface of [$('.screen'), enlarged]) {
+  let start
+  surface.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 && !surface.closest('.zoomed') ? e.touches[0] : null
+  }, {passive:true})
+  surface.addEventListener('touchend', e => {
+    if (!start) return
+    const dx = e.changedTouches[0].clientX - start.clientX
+    const dy = e.changedTouches[0].clientY - start.clientY
+    start = null
+    if (Math.abs(dx) > Math.max(38,Math.abs(dy)*1.6)) showShot(selected + (dx < 0 ? 1 : -1))
+  }, {passive:true})
+}
 // La película de Casa Costa dura 12 segundos a 24 fotogramas por segundo.
 // Al arrastrar se solicita siempre el último destino y se descartan los intermedios.
 function caption(frame) {
@@ -275,6 +399,11 @@ function prepare(chapter) {
     img.src = 'imagenes/' + img.dataset.src + '.webp'
     img.removeAttribute('data-src')
   }
+  if (chapter === gallery && selected < 0) {
+    const index = chapters.indexOf(gallery)
+    const p = clamp((scrollY - positions[index]) / (heights[index] - crosses[index]))
+    selectShot(animated ? Math.min(shots.length - 1, Math.floor(p * shots.length)) : 0)
+  }
 }
 async function load3D() {
   if (loading || !animated || navigator.connection?.saveData) return
@@ -333,6 +462,8 @@ function measure() {
     for (const [i,section] of chapters.entries()) section.inert = i !== current
   }
   if (!animated || current < 0) displayY = Math.max(0,scrollY)
+  if (animated && viewer.open) positionShot()
+  centerThumb()
   draw()
 }
 
@@ -379,8 +510,8 @@ function chapterAt(y) {
   return index
 }
 function update(y) {
-  if (hint.isConnected && y > 3) {
-    hint.remove()
+  if (hint.classList.contains('initial') && y > 3) {
+    hint.classList.remove('initial')
     near.observe(legend)
   }
   const vh = innerHeight
@@ -394,8 +525,7 @@ function update(y) {
   if (moved) {
     current = active
     prepare(chapters[current])
-    // Dejar lista la foto del equipo antes de salir del paseo en 3D.
-    if (chapters[current] === tour) prepare($('#proyecto'))
+    if (chapters[current] === gallery) prepare($('#proyecto'))
     if (audioOn && chapters[current].id === 'leyenda') effect('campana')
     dismiss()
     updateNavigation()
@@ -435,6 +565,7 @@ function update(y) {
       render = 'jugar'
     }
     if (chapter === tour && animated) walk(p)
+    if (chapter === gallery && animated) browseShots(p)
     if (chapter === plaza) changePlaza(p)
     if (chapter.id === 'niebla') style.setProperty('--fog', animated ? .18 + .82*smooth(.05,.81,p) : 1)
   }
@@ -443,7 +574,26 @@ function update(y) {
   engine?.display(animated && !dialog.open ? render : null, progress, small.matches, enter)
 }
 
-window.addEventListener('scroll', draw, {passive:true})
+// El primer gesto queda a la vista. Después de cada pausa solo hay un aviso,
+// incluso si se deja la página abierta. No se animan relojes entre fotogramas.
+const hintDelay = 7000
+let hintTimer
+function resetHint() {
+  clearTimeout(hintTimer)
+  hint.classList.remove('remind')
+  if (document.hidden || document.querySelector('dialog[open], header [aria-expanded=true]')) return
+  hintTimer = setTimeout(() => {
+    if (chapters[current]?.id === 'jugar' || scrollY + innerHeight >= root.scrollHeight - 2) return
+    hint.classList.add('remind')
+  }, hintDelay)
+}
+window.addEventListener('scroll', () => { resetHint(); draw() }, {passive:true})
+window.addEventListener('pageshow', resetHint)
+document.addEventListener('visibilitychange', resetHint)
+document.addEventListener('click', resetHint)
+document.addEventListener('keydown', resetHint)
+document.addEventListener('close', resetHint, true)
+resetHint()
 window.addEventListener('resize', measure, {passive:true})
 window.addEventListener('pageshow', measure)
 reduced.addEventListener('change', measure)

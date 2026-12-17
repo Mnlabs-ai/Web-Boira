@@ -1,0 +1,22 @@
+header {width:max-content;max-width:96vw}
+.back-home {font-size:clamp(14px,1.3vw,18px)}
+main {
+  display:flex;align-items:center;min-height:100svh;padding:calc(var(--top) + 108px) 7vw 7svh;
+  background:linear-gradient(90deg,#050c15f7 4%,#050c15cd 34%,#050c1538 72%),linear-gradient(0deg,#060d16 0%,transparent 42%),url(../imagenes/cierre.webp) 62% center/cover
+}
+.press-sheet {width:min(510px,47vw);font-size:clamp(17px,1.35vw,21px)}
+h1 {font:italic 500 clamp(54px,6.1vw,105px)/.98 Cormorant,Georgia,serif;letter-spacing:-.04em;margin-bottom:.3em}
+dl {display:block;padding:0;margin:1.75em 0;border-top:1px solid var(--line);font-size:.91em}
+dl div {display:flex;align-items:baseline;gap:12px;padding:.82em 0;border-bottom:1px solid var(--line)}
+dt {min-width:30%;font:400 .82em Mono,monospace;text-transform:uppercase;letter-spacing:.075em}
+dd {text-align:right;margin:0 0 0 auto;font-size:inherit}
+dd a {text-decoration:underline;text-underline-offset:.2em}
+.status {color:var(--amber);font-size:.92em}
+.write {width:max-content}
+@media(max-width:760px),(max-aspect-ratio:9/10) {
+  header {gap:clamp(9px,3vw,18px)}
+  main {background-image:linear-gradient(#050c1544,#050c15cb 30%,#060d16 83%),url(../imagenes/cierre.webp);align-items:end;padding:calc(var(--top) + 104px) 7vw max(6svh,32px)}
+  .press-sheet {width:100%}
+  h1 {font-size:clamp(46px,14vw,85px)}
+  .back-home {font-size:clamp(12px,3.55vw,16px)}
+}

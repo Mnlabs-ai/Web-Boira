@@ -32,9 +32,11 @@
       <a href="#leyenda" data-t="legend">La leyenda</a>
       <a class="on-phone" href="#mapa" data-t="map">El mapa</a>
       <a class="on-phone" href="#vic" data-t="visit">Descubre Vic</a>
+      <a href="#juego" data-t="gameplay">El juego</a>
       <a href="#proyecto" data-t="made">Cómo se hizo</a>
       <a class="on-phone" href="#plaza">Plaça Major</a>
       <a href="#comercio" data-t="business">Tu negocio</a>
+      <a class="press" href="press/">Press<svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
     <div class="languages">
       <button id="idioma" aria-label="Idioma" data-a="lang" aria-expanded="false" aria-controls="lenguas"><span>ES</span><svg viewBox="0 0 12 12"><path d="m2 4 4 4 4-4"/></svg></button>
@@ -49,6 +51,17 @@
     </button>
     <a class="play" data-t="play" href="https://game.boiravic.cat/">Jugar</a>
   </header>
+  <div class="scroll-hint initial" aria-hidden="true">
+    <span class="mouse-label" data-t="keepScrolling">Haz scroll</span>
+    <span class="touch-label" data-t="swipeUp">Desliza hacia arriba</span>
+    <svg class="mouse" viewBox="0 0 26 49">
+      <rect x="3" y="1" width="20" height="32" rx="10"/>
+      <path d="M13 8v5"/><path d="m7 40 6 6 6-6"/>
+    </svg>
+    <svg class="swipe" viewBox="0 0 24 36">
+      <path d="m6 11 6-6 6 6M12 5v14"/><circle cx="12" cy="27" r="3"/>
+    </svg>
+  </div>
   <main>
     <div id="mundo" aria-hidden="true"></div>
     <section id="inicio" data-length="1.25" aria-labelledby="nombre">
@@ -56,10 +69,6 @@
         <img class="back" src="imagenes/inicio.webp" fetchpriority="high" alt="">
         <div class="mist"></div>
         <div class="shade"></div>
-        <svg class="scroll-hint" viewBox="0 0 26 49" aria-hidden="true">
-          <rect x="3" y="1" width="20" height="32" rx="10"/>
-          <path d="M13 8v5"/><path d="m7 40 6 6 6-6"/>
-        </svg>
         <div class="copy intro">
           <h1 id="nombre"><img src="logo.svg" class="signature" width="484" height="348" alt="Boira · Vic"></h1>
           <div class="intro-text">
@@ -126,6 +135,69 @@
             <button aria-label="Catedral de Sant Pere" title="Catedral de Sant Pere"></button>
             <button aria-label="Temple Romà" title="Temple Romà"></button>
             <button aria-label="Plaça Major" title="Plaça Major"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="juego" data-length="6.9" aria-labelledby="partida">
+      <div class="scene">
+        <div class="mist" aria-hidden="true"></div>
+        <div class="gameplay">
+          <div class="story">
+            <p class="kicker"><span id="partida" data-t="gameplay">El juego</span><span class="shot-number" aria-hidden="true"></span></p>
+            <div class="shot-copy" aria-live="polite">
+              <div>
+                <h2 data-t="cross">Cruza el Mèder.</h2>
+                <p data-t="pilgrim">Eres el Pelegrí. Para entrar en Vic, sigue la orilla hasta que veas el Pont de Queralt entre la niebla.</p>
+              </div>
+              <div aria-hidden="true">
+                <h2 data-t="battle">En guardia.</h2>
+                <p data-t="captain">El Capità del Portal te cierra el paso. Esquiva su estocada y ataca antes de que levante el escudo.</p>
+              </div>
+              <div aria-hidden="true">
+                <h2 data-t="market">La Plaça Major.</h2>
+                <p data-t="square">Entre los puestos del mercado, la niebla se abre. Cruza la plaza y busca a l’Escrivà frente a la Casa de la Ciutat.</p>
+              </div>
+              <div aria-hidden="true">
+                <h2 data-t="way">Traza tu ruta.</h2>
+                <p data-t="mapTip">Abre el mapa para situarte. El sello de la campana marca tu próximo destino y las llamas señalan las capelletes que has encendido.</p>
+              </div>
+              <div aria-hidden="true">
+                <h2 data-t="bookshop">Entra en la Kritik.</h2>
+                <p data-t="talk">Ramon tiene un consejo para quienes se pierden por Vic. Habla con él en la librería y llévate su guía de comercios.</p>
+              </div>
+              <div aria-hidden="true">
+                <h2 data-t="nave">Bajo la bóveda.</h2>
+                <p data-t="ambush">La luz entra por los ventanales de Sant Pere. Dos enemigos te flanquean y una figura dorada avanza por la nave.</p>
+              </div>
+              <div aria-hidden="true">
+                <h2 data-t="rest">Un respiro.</h2>
+                <p data-t="chapel">Antes de subir al campanario, descansa en la capelleta. Recuperarás la vida y repondrás tus raciones de llonganissa.</p>
+              </div>
+              <div aria-hidden="true">
+                <h2 data-t="bells">Suena el bronce.</h2>
+                <p data-t="dragon">Boira asoma entre los arcos. Golpea una campana cuando brille para aturdirla. Cada una funciona una sola vez.</p>
+              </div>
+            </div>
+          </div>
+          <div class="shots">
+            <button class="screen" aria-label="Ampliar captura" data-a="seeShot" aria-haspopup="dialog"></button>
+            <div class="shot-controls">
+              <div class="thumbnails" role="group" aria-label="Capturas del juego" data-a="screenshots">
+                <button data-shot="pont" aria-label="Explorar el Pont de Queralt" data-a="explore"></button>
+                <button data-shot="capita" data-focus=".37" aria-label="Combate con el Capità" data-a="duel"></button>
+                <button data-shot="major" aria-label="Mercado de la Plaça Major" data-a="marketShot"></button>
+                <button data-shot="mapa" aria-label="Mapa de Vic" data-a="mapShot"></button>
+                <button data-shot="kritik" aria-label="Visita a la Llibreria Kritik" data-a="books"></button>
+                <button data-shot="seu" aria-label="Enemigos en la Catedral de Sant Pere" data-a="naveShot"></button>
+                <button data-shot="descans" data-focus=".56" aria-label="Descanso en la torre" data-a="towerShot"></button>
+                <button data-shot="boira" aria-label="Boira en el campanario" data-a="bossShot"></button>
+              </div>
+              <button class="expand" aria-haspopup="dialog">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+                <span data-t="expand">Ampliar</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -214,6 +286,18 @@
       </div>
     </section>
   </main>
+  <dialog id="captura" aria-label="Capturas del juego" data-a="screenshots">
+    <div class="full-shot"><img alt=""></div>
+    <div class="viewer-controls">
+      <button class="prev" aria-label="Captura anterior" data-a="previousShot"><svg><use href="#arrow"/></svg></button>
+      <span aria-live="polite"></span>
+      <button class="next" aria-label="Captura siguiente" data-a="nextShot"><svg><use href="#arrow"/></svg></button>
+      <button class="zoom" aria-label="Zoom" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path d="M10 7v6"/></svg>
+      </button>
+      <button class="dismiss" aria-label="Cerrar" data-a="close" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+  </dialog>
   <dialog id="detalle" aria-labelledby="titulo-detalle">
     <button class="close" aria-label="Cerrar" data-a="close" autofocus><svg><use href="#close"/></svg></button>
     <div class="dialog-body">
@@ -227,7 +311,7 @@
     </div>
   </dialog>
   <noscript><style>
-    header nav, .toggle, .languages, #sonido, #comparar, .sweep, #vic, #proyecto, .steps {display:none!important}
+    header nav, .toggle, .languages, .scroll-hint, #sonido, #comparar, .sweep, #vic, #proyecto, .steps {display:none!important}
     header {width:auto!important} section:not(#inicio):not(#leyenda):not(#comercio):not(#jugar){display:none}
     #comercio .back {content:url(imagenes/ramon.webp)} #leyenda .back {content:url(imagenes/vibria.webp)}
     .studio img {content:url(imagenes/mnlabs.webp)} #jugar .back {content:url(imagenes/cierre.webp)}
