@@ -1,10 +1,10 @@
 NOTA DE PREMSA
 
-[Vic, data de publicació pendent]
+Vic, 18 de desembre de 2026
 
 MnLabs presenta Boira, un joc d'acció ambientat al nucli antic de Vic
 
-El primer videojoc de la consultora d'intel·ligència artificial MnLabs es juga de franc al navegador, en català, castellà i anglès. Tres persones el van fer en una setmana intensiva, amb la IA escrivint el codi.
+El primer videojoc de la consultora d'intel·ligència artificial MnLabs es publica el 18 de desembre i es juga de franc al navegador, en català, castellà i anglès. Tres persones el van fer en una setmana intensiva, amb la IA escrivint el codi.
 
 Sota Vic dorm una víbria que es diu Boira. La nit de la Candelera van callar les campanes que la mantenien adormida, i el seu alè, la boira, va cobrir els carrers. Qui el respira massa temps oblida qui és. Amb aquest punt de partida, Boira proposa recórrer el nucli antic de Vic en la pell d'un pelegrí que entra a la ciutat pel Pont de Queralt i que ha de pujar al campanar de la Catedral per tornar a fer sonar les campanes.
 

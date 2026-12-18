@@ -14,7 +14,7 @@ Dades de la ciutat: OpenStreetMap, Cadastre i relleu LiDAR de l'ICGC
 Personatges: 40 models, entre veïns, criatures, caps i gegants
 Equip: tres persones de MnLabs, en una setmana intensiva
 Codi: escrit amb IA, amb Claude Code i Codex
-Data de llançament: [pendent]
+Data de llançament: 18 de desembre de 2026
 Jugar: game.boiravic.cat
 Web: boiravic.cat
 Contacte de premsa: Ivan Monells, ivan@MnLabs.ai
@@ -38,7 +38,7 @@ Datos de la ciudad: OpenStreetMap, Catastro y relieve LiDAR del ICGC
 Personajes: 40 modelos, entre vecinos, criaturas, jefes y gigantes
 Equipo: tres personas de MnLabs, en una semana intensiva
 Código: escrito con IA, con Claude Code y Codex
-Fecha de lanzamiento: [pendiente]
+Fecha de lanzamiento: 18 de diciembre de 2026
 Jugar: game.boiravic.cat
 Web: boiravic.cat
 Contacto de prensa: Ivan Monells, ivan@MnLabs.ai
@@ -62,7 +62,7 @@ City data: OpenStreetMap, Spanish cadastral records and ICGC LiDAR elevation dat
 Characters: 40 models, including townsfolk, creatures, bosses and giants
 Team: three people at MnLabs, in one intensive week
 Code: written with AI, using Claude Code and Codex
-Release date: [to be confirmed]
+Release date: 18 December 2026
 Play: game.boiravic.cat
 Website: boiravic.cat
 Press contact: Ivan Monells, ivan@MnLabs.ai
