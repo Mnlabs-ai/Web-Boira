@@ -1,5 +1,16 @@
 Boira · MnLabs. Modelos, personajes, texturas, logotipo, música y efectos de la producción del juego.
 Geometrías derivadas de la Dirección General del Catastro. © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright. LiDARCAT v02 © Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Se han simplificado y reproyectado los datos para su representación escénica.
+
+Fotografías de «Vic en Boira» · Enric, vía Wikimedia Commons
+Licencia CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+Se conservan los originales de referencia. El visor muestra un recorte variable al desplazar la línea.
+real-temple.jpg · Temple romà de Vic, façana est, c. Pare Xifré
+https://commons.wikimedia.org/wiki/File:137_Temple_rom%C3%A0_de_Vic,_fa%C3%A7ana_est,_c._Pare_Xifr%C3%A9.jpg
+real-catedral.jpg · Catedral de Sant Pere (Vic), façana oest, pl. de la Catedral 1
+https://commons.wikimedia.org/wiki/File:046_Catedral_de_Sant_Pere_(Vic),_fa%C3%A7ana_oest,_pl._de_la_Catedral_1.jpg
+real-pont.jpg · Pont de Queralt, sobre el Mèder (Vic), cara est
+https://commons.wikimedia.org/wiki/File:109_Pont_de_Queralt,_sobre_el_M%C3%A8der_(Vic),_cara_est.jpg
+
 Three.js · Fuentes Unbounded, Geist, Cormorant Garamond e IBM Plex Mono.
 The MIT License
 

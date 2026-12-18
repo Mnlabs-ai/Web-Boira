@@ -1,4 +1,5 @@
 import { cambiar, inicial, traduce as t, urlJuego } from './idiomas.js'
+import { prepareComparison, enterComparison, describeComparison } from './comparador.js'
 
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -13,6 +14,7 @@ function smooth(a, b, x) {
 }
 for (const a of all('.play')) a.href = urlJuego
 cambiar(inicial())
+describeComparison()
 
 // Los enlaces de sección funcionan también con el historial y un enlace directo.
 const popups = [[$('.toggle'), $('#capitulos')], [$('#idioma'), $('#lenguas')]]
@@ -38,6 +40,7 @@ document.addEventListener('focusin', e => { if (!e.target.closest('header')) dis
 document.addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(true) })
 for (const button of all('[data-lang]')) button.addEventListener('click', () => {
   cambiar(button.dataset.lang)
+  describeComparison()
   dismiss(true)
   measure()
   caption(-1)
@@ -120,6 +123,7 @@ const posters = all('.atlas img')
 const legend = $('#leyenda')
 const map = $('#mapa')
 const tour = $('#vic')
+const comparison = $('#vic-real')
 const routeImages = all('.route img')
 const placeName = $('#descubre')
 const plaza = $('#plaza')
@@ -139,7 +143,7 @@ let stop = -1
 
 function updateNavigation() {
   const chapter = chapters[current]
-  const section = ({leyenda:'leyenda',mapa:'mapa',vic:'vic',juego:'juego',proyecto:'proyecto',plaza:'proyecto',niebla:'proyecto',comercio:'comercio'})[chapter.id]
+  const section = ({leyenda:'leyenda',mapa:'mapa',vic:'vic','vic-real':'vic-real',juego:'vic-real',proyecto:'proyecto',plaza:'proyecto',niebla:'proyecto',comercio:'comercio'})[chapter.id]
   for (const a of all('#capitulos a')) {
     if (a.hash === '#' + section) a.setAttribute('aria-current','location')
     else a.removeAttribute('aria-current')
@@ -394,6 +398,7 @@ function changePlaza(p) {
 }
 
 function prepare(chapter) {
+  if (chapter === comparison) prepareComparison()
   if (chapter === plaza) loadFilm()
   for (const img of chapter.querySelectorAll('img[data-src]')) {
     img.src = 'imagenes/' + img.dataset.src + '.webp'
@@ -525,6 +530,7 @@ function update(y) {
   if (moved) {
     current = active
     prepare(chapters[current])
+    if (chapters[current] === comparison) enterComparison()
     if (chapters[current] === gallery) prepare($('#proyecto'))
     if (audioOn && chapters[current].id === 'leyenda') effect('campana')
     dismiss()
@@ -591,6 +597,7 @@ window.addEventListener('scroll', () => { resetHint(); draw() }, {passive:true})
 window.addEventListener('pageshow', resetHint)
 document.addEventListener('visibilitychange', resetHint)
 document.addEventListener('click', resetHint)
+comparison.addEventListener('input', resetHint)
 document.addEventListener('keydown', resetHint)
 document.addEventListener('close', resetHint, true)
 resetHint()
