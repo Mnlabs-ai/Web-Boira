@@ -19,6 +19,7 @@ const [etiqueta, data, titol, entrada, ...resta] = readFileSync(resolve(press, '
 const cos = resta.map((b) => {
   if (b.includes('\n')) return `<p class="dades">${b.split('\n').map(escapa).join('<br>')}</p>`
   if (/^\[.*\]$/.test(b)) return `<p class="pendent">${escapa(b)}</p>`
+  if (b.startsWith('«')) return `<p class="cita">${escapa(b)}</p>`
   if (!/[.:]$/.test(b) && b.length < 60) return `<h2>${escapa(b)}</h2>`
   return `<p>${escapa(b)}</p>`
 }).join('\n')
@@ -42,6 +43,7 @@ h1{font:italic 500 25pt/1.12 Cormorant,serif;color:#a8321c;margin:0 0 5mm}
 h2{font-size:10.5pt;font-weight:700;color:#2d4f8e;margin:6mm 0 2mm;break-after:avoid}
 p{margin:0 0 3.2mm;text-align:left;hyphens:auto}
 .pendent{background:#f4e3b8;padding:2mm 3mm}
+.cita{border-left:2px solid #a8321c;padding-left:4mm;font-style:italic}
 .dades{margin-top:8mm;padding-top:4mm;border-top:1px solid #2d4f8e;font-size:9.5pt}
 </style></head><body>
 <header><div class="logo">${logo}</div>

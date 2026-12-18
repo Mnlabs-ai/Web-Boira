@@ -24,7 +24,7 @@ Els comerços de Vic, dins del joc
 
 A la Llibreria Kritik, en Ramon regala al pelegrí una guia de comerços. MnLabs convida els comerços de Vic a explicar què hi trobaria el pelegrí si entrés al seu local, per incorporar-los al joc. Ho poden fer des de boiravic.cat.
 
-[Cita d'Ivan Monells, director de Boira i de MnLabs: pendent]
+«Volíem veure fins on podia arribar un equip petit si deixava que la IA escrivís el codi. En una setmana hem aixecat una Vic que es reconeix carrer a carrer, i el temps que ens hem estalviat l'hem dedicat a jugar-hi, a provar cada canvi i a mirar la ciutat amb atenció. Ara volem que els comerços de Vic també hi entrin», explica Ivan Monells, director de Boira i de MnLabs.
 
 Sobre MnLabs
 
