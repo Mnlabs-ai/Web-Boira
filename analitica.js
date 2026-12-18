@@ -1,6 +1,6 @@
 // Google Analytics 4. Indica aquí el ID de medición del flujo web (G-XXXXXXXXXX), el mismo que en el
 // juego (game/src/core/analitica.ts). Mientras esté vacío no se descarga nada de Google.
-export const medicion = ''
+export const medicion = 'G-NPK4D9P7YR'
 
 window.dataLayer = window.dataLayer || []
 function gtag() { dataLayer.push(arguments) }
