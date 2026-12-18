@@ -85,11 +85,10 @@ const idiomas = {
   ivan: ["Direcció, llum i so", "Direction, lighting and sound"],
   cris: ["Jugabilitat i sistemes", "Gameplay and systems"],
   alex: ["Ciutat i personatges", "City and characters"],
-  wall1: ["Per aquí no", "We couldn’t"],
-  wall2: ["es podia passar.", "get through."],
-  test: ["Quan vam provar el joc, el Pelegrí va topar amb un mur sota els arcs. A les fotos de l’Iván vam veure com s’unien les voltes.", "On our first playtest the Pelegrí hit a wall under the arches. Iván’s photos showed us how the arcades connected."],
-  compare: ["Compara les dues versions", "Compare both versions"],
-  progress: ["Evolució de la plaça", "Evolution of the square"],
+  presentation: ["Presentació", "Presentation"],
+  makingOf: ["Com vam fer", "The making of"],
+  makingOfIntro: ["T’ensenyem com vam aixecar Vic en 3D, vam animar el Pelegrí i vam programar el joc amb IA.", "See how we built Vic in 3D, animated the Pelegrí and used AI to write the game’s code."],
+  viewPresentation: ["Veure la presentació", "View presentation"],
   performance: ["Rendiment", "Performance"],
   trick1: ["El truc de", "The trick"],
   trick2: ["la boira.", "behind the mist."],
@@ -104,22 +103,12 @@ const idiomas = {
   by: ["Fet per", "Made by"],
   sound: ["So", "Sound"],
   close: ["Tanca", "Close"],
-  before: ["Abans", "Before"],
-  after: ["Després", "After"],
-  distance1: ["1,66 m de fondària al model", "1.66 m deep in the model"],
-  distance2: ["4,59 m de fondària al model", "4.59 m deep in the model"],
 }
 
-// Textos que cambian durante el desplazamiento.
+// Asunto y cuerpo del correo para comercios.
 const mensajes = {
-  passage: ["De 1,66 a 4,59 m.", "D’1,66 a 4,59 m.", "From 1.66 to 4.59 m."],
-  deeper: ["Ampliamos el fondo del porche en el modelo y volvimos a probar el paso.", "Vam ampliar la fondària de la porxada al model i vam tornar a provar el pas.", "We made the arcade deeper in the model and walked the route again."],
-  through: ["Esta vez sí.", "Aquest cop sí.", "This time we made it."],
-  walk: ["El Pelegrí ya podía caminar de un extremo al otro sin salir a la plaza.", "El Pelegrí ja podia caminar d’un extrem a l’altre sense sortir a la plaça.", "The Pelegrí could now walk from one end to the other without stepping into the square."],
   subject: ["Mi negocio en Boira", "El meu negoci a Boira", "My business in Boira"],
   prompt: ["Hola, Iván. Me gustaría que mi negocio formara parte de Boira.", "Hola, Iván. M’agradaria que el meu negoci formés part de Boira.", "Hi Iván, I’d like my business to be part of Boira."],
-  evidence: ["Abrimos el paso en Casa Costa.", "Vam obrir el pas a Casa Costa.", "Opening up Casa Costa."],
-  proof: ["Dos pruebas del juego desde el mismo punto. Fíjate en la puerta iluminada.", "Dues proves del joc des del mateix punt. Fixa’t en la porta il·luminada.", "Two playtests from the same spot. Look at the glowing doorway."],
 }
 
 const domain = location.hostname.replace(/^www\./, '')

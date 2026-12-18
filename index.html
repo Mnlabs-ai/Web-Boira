@@ -35,7 +35,7 @@
       <a class="on-phone" href="#vic" data-t="visit">Descubre Vic</a>
       <a href="#vic-real" data-t="gameplay">El juego</a>
       <a href="#proyecto" data-t="made">Cómo se hizo</a>
-      <a class="on-phone" href="#plaza">Plaça Major</a>
+      <a class="on-phone" href="#presentacion" data-t="presentation">Presentación</a>
       <a href="#comercio" data-t="business">Tu negocio</a>
       <a class="press" href="press/">Press<svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </nav>
@@ -74,6 +74,7 @@
           <h1 id="nombre"><img src="logo.svg" class="signature" width="484" height="348" alt="Boira · Vic"></h1>
           <div class="intro-text">
             <p class="motto"><span data-t="tag1">La noche de la Candelera,</span> <span data-t="tag2">en Vic callaron las campanas.</span></p>
+            <a class="play" data-t="play" href="https://game.boiravic.cat/">Jugar</a>
           </div>
         </div>
       </div>
@@ -279,25 +280,19 @@
         </div>
       </div>
     </section>
-    <section id="plaza" data-length="4.25" aria-labelledby="paso">
+    <section id="presentacion" data-length="1.6" aria-labelledby="titulo-presentacion">
       <div class="scene">
-        <video id="voltes" preload="none" muted playsinline aria-hidden="true"></video>
-        <div class="revisions">
-          <img data-src="maqueta" alt=""><img data-src="fachadas" alt=""><img data-src="arcos" alt=""><img data-src="luz" alt="">
-        </div>
-        <img class="back arcade" data-src="porches" alt="">
-        <div class="shade"></div>
+        <img class="back" data-src="vic" alt="">
+        <div class="mist"></div><div class="shade"></div>
         <div class="copy">
-          <p class="kicker">Plaça Major</p>
-          <h2 id="paso"><span data-t="wall1">Por aquí no</span> <em data-t="wall2">se podía pasar.</em></h2>
-          <h2 id="paso-final" hidden></h2>
-          <p id="historia-plaza" data-t="test">Al probar el juego, el Pelegrí chocó con un muro bajo los arcos. Las fotos de Iván nos enseñaron cómo se unían los porches.</p>
-          <button id="comparar" class="more"><span data-t="compare">Comparar las dos versiones</span><svg><use href="#arrow"/></svg></button>
+          <p class="kicker">MnLabs</p>
+          <h2 id="titulo-presentacion"><span data-t="makingOf">Cómo hicimos</span> <em>Boira.</em></h2>
+          <p data-t="makingOfIntro">Te enseñamos cómo levantamos Vic en 3D, animamos al Pelegrí y programamos el juego con IA.</p>
+          <a class="presentation-link" href="https://boira-vic.rea-de-traba-8679.chatgpt.site/?v=4.5.1" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20M4 3v13h16V3M12 16v5m-4 0h8"/><path d="m10 7 4.5 2.5L10 12Z" fill="currentColor" stroke-width="1"/></svg>
+            <span data-t="viewPresentation">Ver la presentación</span>
+          </a>
         </div>
-        <label class="sweep">
-          <input type="range" min="0" max="100" value="50" aria-label="Evolución de la plaza" data-a="progress">
-          <span class="grip"><svg viewBox="0 0 28 24"><path d="m9 7-5 5 5 5m10-10 5 5-5 5"/></svg></span>
-        </label>
       </div>
     </section>
     <section id="niebla" data-length="1.6" aria-labelledby="truco">
@@ -360,21 +355,10 @@
       <button class="dismiss" aria-label="Cerrar" data-a="close" autofocus><svg><use href="#close"/></svg></button>
     </div>
   </dialog>
-  <dialog id="detalle" aria-labelledby="titulo-detalle">
-    <button class="close" aria-label="Cerrar" data-a="close" autofocus><svg><use href="#close"/></svg></button>
-    <div class="dialog-body">
-      <h2 id="titulo-detalle"></h2>
-      <p class="detail-note"></p>
-      <div class="compare">
-        <figure><img alt=""><figcaption><em data-t="before">Antes</em><span data-t="distance1">1,66 m de fondo en el modelo</span></figcaption></figure>
-        <figure><img alt=""><figcaption><em data-t="after">Después</em><span data-t="distance2">4,59 m de fondo en el modelo</span></figcaption></figure>
-      </div>
-      <a class="play" data-t="play" href="https://game.boiravic.cat/">Jugar</a>
-    </div>
-  </dialog>
   <noscript><style>
-    header nav, .toggle, .languages, .scroll-hint, #sonido, #comparar, .sweep, #vic, #proyecto, .steps {display:none!important}
-    header {width:auto!important} section:not(#inicio):not(#leyenda):not(#comercio):not(#jugar){display:none}
+    header nav, .toggle, .languages, .scroll-hint, #sonido {display:none!important}
+    header {width:auto!important} section:not(#inicio):not(#leyenda):not(#presentacion):not(#comercio):not(#jugar){display:none}
+    #presentacion .back {content:url(imagenes/vic.webp)}
     #comercio .back {content:url(imagenes/ramon.webp)} #leyenda .back {content:url(imagenes/vibria.webp)}
     .studio img {content:url(imagenes/mnlabs.webp)} #jugar .back {content:url(imagenes/cierre.webp)}
   </style></noscript>

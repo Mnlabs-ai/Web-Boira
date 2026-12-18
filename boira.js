@@ -1,4 +1,4 @@
-import { cambiar, inicial, traduce as t, urlJuego } from './idiomas.js'
+import { cambiar, inicial, urlJuego } from './idiomas.js'
 import { prepareComparison, enterComparison, describeComparison } from './comparador.js'
 import { evento } from './analitica.js'
 
@@ -15,7 +15,7 @@ function smooth(a, b, x) {
 }
 for (const a of all('.play')) {
   a.href = urlJuego
-  const ubicacion = a.closest('header') ? 'cabecera' : a.closest('dialog') ? 'casa_costa' : 'cierre'
+  const ubicacion = a.closest('header') ? 'cabecera' : a.closest('#inicio') ? 'portada' : 'cierre'
   a.addEventListener('click', () => evento('jugar', {ubicacion}))
 }
 for (const a of all('.contact a')) a.addEventListener('click', () => evento('contacto_comercio', {method: 'email'}))
@@ -50,25 +50,7 @@ for (const button of all('[data-lang]')) button.addEventListener('click', () => 
   describeComparison()
   dismiss(true)
   measure()
-  caption(-1)
 })
-
-const dialog = $('#detalle')
-$('#comparar').addEventListener('click', () => {
-  $('#titulo-detalle').textContent = t('evidence')
-  $('.detail-note').textContent = t('proof')
-  all('.compare img').forEach((img,i) => {
-    img.src = 'imagenes/costa-' + (i ? 'despues' : 'antes') + '.webp'
-    img.alt = 'Casa Costa · ' + t(i ? 'after' : 'before')
-  })
-  dialog.showModal()
-  dialog.scrollTop = 0
-  draw()
-})
-dialog.addEventListener('click', e => {
-  if (e.target.closest('.close') || e.target === dialog) dialog.close()
-})
-dialog.addEventListener('close', () => draw())
 
 // La banda sonora se descarga al activarla.
 const music = new Audio()
@@ -134,24 +116,12 @@ const tour = $('#vic')
 const comparison = $('#vic-real')
 const routeImages = all('.route img')
 const placeName = $('#descubre')
-const plaza = $('#plaza')
-const range = $('.sweep input')
-const stages = all('.revisions img')
-const film = $('#voltes')
-const originalTitle = $('#paso')
-const shortTitle = $('#paso-final')
-let filmRequested = false
-let filmFailed = false
-let filmFrame = 0
-let filmCaption = -1
-let requestedFrame = -1
-let manual = false
 let wasY = -1
 let stop = -1
 
 function updateNavigation() {
   const chapter = chapters[current]
-  const section = ({leyenda:'leyenda',mapa:'mapa',vic:'vic','vic-real':'vic-real',juego:'vic-real',proyecto:'proyecto',plaza:'proyecto',niebla:'proyecto',comercio:'comercio'})[chapter.id]
+  const section = ({leyenda:'leyenda',mapa:'mapa',vic:'vic','vic-real':'vic-real',juego:'vic-real',proyecto:'proyecto',presentacion:'proyecto',niebla:'proyecto',comercio:'comercio'})[chapter.id]
   for (const a of all('#capitulos a')) {
     if (a.hash === '#' + section) a.setAttribute('aria-current','location')
     else a.removeAttribute('aria-current')
@@ -328,86 +298,9 @@ for (const surface of [$('.screen'), enlarged]) {
     if (Math.abs(dx) > Math.max(38,Math.abs(dy)*1.6)) showShot(selected + (dx < 0 ? 1 : -1))
   }, {passive:true})
 }
-// La película de Casa Costa dura 12 segundos a 24 fotogramas por segundo.
-// Al arrastrar se solicita siempre el último destino y se descartan los intermedios.
-function caption(frame) {
-  if (frame < 0) {
-    filmCaption = -1
-    frame = filmFrame
-  }
-  const pos = frame < 128 ? 0 : frame < 208 ? 1 : 2
-  if (pos === filmCaption) return
-  filmCaption = pos
-  originalTitle.hidden = pos !== 0
-  plaza.setAttribute('aria-labelledby', pos ? shortTitle.id : originalTitle.id)
-  shortTitle.hidden = pos === 0
-  shortTitle.textContent = pos ? t(pos===1?'passage':'through') : ''
-  $('#historia-plaza').textContent = t(['test','deeper','walk'][pos])
-}
-function seekFilm() {
-  if (filmFailed || film.seeking || film.readyState < 1 || requestedFrame === filmFrame) return
-  requestedFrame = filmFrame
-  if (Math.floor(film.currentTime * 24) !== filmFrame) film.currentTime = (filmFrame + .25)/24
-}
-async function loadFilm() {
-  if (filmRequested || !animated || navigator.connection?.saveData) return
-  filmRequested = true
-  const error = () => {
-    filmFailed = true
-    plaza.classList.remove('cinema')
-  }
-  function ready() {
-    if (filmFailed) return
-    seekFilm()
-    if (!film.seeking) plaza.classList.add('cinema')
-  }
-  film.addEventListener('loadeddata', ready)
-  film.addEventListener('seeked', ready)
-  film.addEventListener('error', error)
-  // Caddy sirve rangos. El navegador puede mostrar el primer plano y saltar a
-  // otros fotogramas sin esperar a descargar los doce segundos de película.
-  try {
-    const url = 'video/casa-costa.mp4'
-    const response = await fetch(url, {headers:{Range:'bytes=0-0'}})
-    if (!response.ok) return error()
-    film.preload = 'auto'
-    if (response.status === 206) {
-      film.addEventListener('loadedmetadata', seekFilm, {once:true})
-      film.src = url
-    } else {
-      // Algunos servidores locales entregan el archivo entero incluso con Range.
-      film.src = URL.createObjectURL(await response.blob())
-    }
-  } catch {
-    error()
-  }
-}
-function scrub(p){
-  const nextFrame = Math.round(p*287)
-  if (nextFrame === filmFrame && filmCaption >= 0) return
-  filmFrame = nextFrame
-  caption(filmFrame)
-  range.value = Math.round(p*100)
-  range.setAttribute('aria-valuetext', Math.round(p*100) + '%')
-  plaza.style.setProperty('--split', p*100+'%')
-  // Etapas ligeras si no hay vídeo, se reducen las animaciones o se ahorran datos.
-  stages.slice(1).forEach((img,i) => {
-    img.style.setProperty('--cut', (1-smooth(.025+i*.14,.16+i*.14,p))*100+'%')
-  })
-  plaza.style.setProperty('--inside', smooth(.55,.79,p))
-  seekFilm()
-}
-range.addEventListener('input', () => {
-  manual = true
-  scrub(Number(range.value)/100)
-})
-function changePlaza(p) {
-  if (!manual) scrub(animated ? p : .45)
-}
 
 function prepare(chapter) {
   if (chapter === comparison) prepareComparison()
-  if (chapter === plaza) loadFilm()
   for (const img of chapter.querySelectorAll('img[data-src]')) {
     img.src = 'imagenes/' + img.dataset.src + '.webp'
     img.removeAttribute('data-src')
@@ -470,7 +363,6 @@ function measure() {
     }
     selectLayer(Math.max(0,layer))
     walk(stops[Math.max(0,stop)])
-    changePlaza(0)
   } else {
     for (const [i,section] of chapters.entries()) section.inert = i !== current
   }
@@ -480,7 +372,7 @@ function measure() {
   draw()
 }
 
-// Un reloj para texto, geometría y vídeo. El navegador conserva la rueda, el
+// Un reloj para el texto y la geometría. El navegador conserva la rueda, el
 // desplazamiento táctil, las anclas, el teclado y el historial de la página.
 let displayY = 0
 let previous = 0
@@ -546,7 +438,6 @@ function update(y) {
     dismiss()
     updateNavigation()
   }
-  if (animated && wasY !== y && Math.abs(y-wasY) > .25) manual = false
   wasY = y
   let progress = 0
   let render = null
@@ -582,12 +473,10 @@ function update(y) {
     }
     if (chapter === tour && animated) walk(p)
     if (chapter === gallery && animated) browseShots(p)
-    if (chapter === plaza) changePlaza(p)
     if (chapter.id === 'niebla') style.setProperty('--fog', animated ? .18 + .82*smooth(.05,.81,p) : 1)
   }
   if (render && animated) load3D()
-  if (animated && chapters[current] === plaza) loadFilm()
-  engine?.display(animated && !dialog.open ? render : null, progress, small.matches, enter)
+  engine?.display(animated ? render : null, progress, small.matches, enter)
 }
 
 // El primer gesto queda a la vista. Después de cada pausa solo hay un aviso,
@@ -616,8 +505,9 @@ window.addEventListener('pageshow', measure)
 reduced.addEventListener('change', measure)
 small.addEventListener('change', measure)
 measure()
-// Los enlaces guardados a la antigua sección siguen llevando a la entrada de Vic.
+// Conserva los enlaces a secciones anteriores del recorrido.
 if (location.hash === '#esquila') history.replaceState(null,'','#mapa')
+if (location.hash === '#plaza') history.replaceState(null,'','#presentacion')
 if (location.hash) {
   document.getElementById(location.hash.slice(1))?.scrollIntoView()
   displayY = Math.max(0,scrollY)
