@@ -1,0 +1,173 @@
+/* Vic en Boira, entre el paseo y la galería de la partida. */
+#vic-real .scene {align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at 68% 46%,#344254 0,#121f2f 43%,#060d16 83%)}
+#vic-real .mist {opacity:.205;z-index:-1}
+.motion .real-tour {opacity:clamp(0,min(var(--enter) * 1.7 - .7,1.1 - var(--exit) * 2),1)}
+.real-tour {
+  margin:calc(var(--top) + 82px) 0 max(4.5svh,32px);
+  display:grid;grid-template-columns:min(27vw,50svh,540px) min(57vw,91svh,1160px);
+  grid-template-areas:"intro visor" "places visor";align-items:center;
+  gap:clamp(22px,4.35svh,54px) min(5.5vw,110px);
+}
+.real-heading {grid-area:intro;align-self:end}
+.real-tour .kicker {margin-bottom:clamp(12px,2.4svh,29px)}
+.counter {color:#ebdfc9ac;letter-spacing:.045em;font-size:.94em;border-left:1px solid var(--line);padding-left:1.04em;margin-left:.23em}
+#titulo-real {font:italic 500 clamp(54px,min(6.05vw,9.3svh),110px)/.99 Cormorant,Georgia,serif;letter-spacing:-.04em}
+.instructions {font-size:clamp(16px,min(1.38vw,2.7svh),25px);line-height:1.47;letter-spacing:-.01em;color:#eee8df;max-width:31ch;margin-top:clamp(17px,2.75svh,34px);text-wrap:balance}
+.places {grid-area:places;align-self:start;display:grid;max-width:min(100%,42svh,440px)}
+.places button {display:flex;align-items:center;text-align:left;gap:clamp(14px,1.35vw,25px);
+  padding:0 6px 0 2px;min-height:clamp(54px,8svh,90px);
+  font-size:clamp(16px,min(1.4vw,2.65svh),25px);letter-spacing:-.013em;
+  color:#e4e6ea;position:relative;border-bottom:1px solid #e8dfd82e}
+.places button:first-child {border-top:1px solid #e8dfd82e}
+.places button>svg:first-child {width:clamp(29px,min(2.9vw,4.4svh),51px);height:auto;stroke-width:1.48;opacity:.72}
+.place-arrow {width:1.15em;height:1.15em;transform:rotate(-90deg) translateY(-5px);margin-left:auto;opacity:0;transition:opacity .27s,transform .33s var(--ease)}
+.places button:is(:hover,[aria-pressed=true]) {color:var(--amber)}
+.places button[aria-pressed=true] .place-arrow {transform:rotate(-90deg);opacity:1}
+.places button[aria-pressed=true]>svg:first-child {opacity:1}
+.places button::after {position:absolute;content:"";bottom:-1px;left:0;right:0;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .38s var(--ease);opacity:.69}
+.places button[aria-pressed=true]::after {transform:scaleX(1)}
+
+/* Dos imágenes fijas en el mismo encuadre. Solo cambia el recorte de la foto. */
+#alojamiento {grid-area:visor;width:100%;min-width:0}
+#visor {width:100%;min-width:0;position:relative;--split:50%;--fr:1.333333;--size:54px}
+.frame {position:relative;padding:6px;isolation:isolate;background:#060d1650;box-shadow:0 20px 60px #01060e40,inset 0 0 0 1px var(--line)}
+.frame::before,.frame::after {content:"";pointer-events:none;position:absolute;inset:0;z-index:2;
+ background:linear-gradient(var(--amber),var(--amber)) top left/25px 1px no-repeat,linear-gradient(var(--amber),var(--amber)) top left/1px 25px no-repeat,
+            linear-gradient(var(--amber),var(--amber)) bottom right/25px 1px no-repeat,linear-gradient(var(--amber),var(--amber)) bottom right/1px 25px no-repeat}
+.frame::after {transform:scaleX(-1)}
+.view {position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;isolation:isolate;touch-action:pan-y pinch-zoom;
+ -webkit-user-select:none;user-select:none;cursor:ew-resize;background:#0b1521}
+.pair,.pair img {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pair {opacity:0;transition:opacity 0s .32s;z-index:0}
+.pair.show-pair {opacity:1;z-index:1;transition:opacity .32s}
+.pair img {object-fit:cover}
+.pair img:last-child {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.view::after {content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(#0009,transparent 21%);opacity:.48}
+.boundary {position:absolute;z-index:3;inset:0;pointer-events:none}
+.boundary::before {position:absolute;content:"";inset-block:0;left:var(--split);background:#ffe5a7;width:2px;transform:translateX(-1px);box-shadow:0 0 7px #24110380}
+.handle {position:absolute;top:50%;left:clamp(calc(var(--size)/2 + 3px),var(--split),calc(100% - var(--size)/2 - 3px));
+ width:var(--size);aspect-ratio:1;display:grid;place-items:center;border:1.5px solid #ffe4ab;
+ background:#08131ff0;border-radius:100%;box-shadow:0 2px 12px #08070865,0 0 0 5px #ffe5b326;
+ color:var(--amber);transform:translate(-50%,-50%);transition:color .19s,background-color .19s,box-shadow .19s}
+.handle svg {width:57%;height:auto;stroke-width:2}
+.view:has(#linea:focus-visible) .handle {outline:3px solid #fff;outline-offset:3px}
+#linea {appearance:none;-webkit-appearance:none;position:absolute;inset:0;z-index:4;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+#linea::-webkit-slider-thumb {-webkit-appearance:none;width:1px;height:100%}
+#linea::-moz-range-thumb {width:1px;border:0;height:100%}
+.view:has(#linea:active, #linea:focus-visible) .handle {background:var(--amber);color:#07121d;box-shadow:0 2px 20px #0006,0 0 0 6px #ffc87e44}
+.label {position:absolute;display:flex;align-items:center;gap:8px;z-index:5;top:clamp(14px,1.5vw,26px);
+ color:var(--white);font-size:clamp(14px,1.04vw,18px);letter-spacing:-.01em;
+ padding:0 15px;height:40px;border-radius:25px;border:1px solid #ffdfa357;
+ background:#050b14df;backdrop-filter:blur(8px);transition:color .2s,background-color .3s}
+.label.real {left:clamp(14px,1.5vw,26px)}
+.label.virtual {right:clamp(14px,1.5vw,26px)}
+.label svg {color:var(--amber);width:1.3em;height:1.3em;stroke-width:1.6}
+.label[aria-pressed=true] {border-color:var(--amber);color:var(--amber)}
+.label:hover {color:var(--amber);background:#0b151f}
+.meta {display:flex;justify-content:center;margin:5px 3px 0;align-items:center}
+.meta button {display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;gap:.56em;color:#f0eadd;font-size:clamp(15px,1.13vw,20px)}
+.meta svg {color:var(--amber)}
+.meta button:hover {color:var(--amber)}
+.meta :is(.switch,.shrink) {display:none}
+
+/* Al ampliar se mueve el mismo visor a un diálogo. */
+#ampliacion {border:0;background:transparent;overflow:visible;margin:auto;width:max-content;max-width:100vw;max-height:100svh;border-radius:0}
+#ampliacion #visor {width:min(95vw,calc((96svh - 68px)*var(--fr)));}
+#ampliacion .meta .shrink,#ampliacion .switch {display:flex;align-items:center;justify-content:center}
+#ampliacion .enlarge {display:none}
+#ampliacion .meta {display:grid;grid-template-columns:1fr auto 1fr}
+#ampliacion .switch {grid-column:2}
+#ampliacion .shrink {justify-self:end}
+.switch {gap:8px}
+.switch button {border-radius:50%}
+.switch button:hover,.shrink:hover {background:#ffffff14}
+.switch button:first-child svg {transform:rotate(90deg)}
+.switch button:last-child svg {transform:rotate(-90deg)}
+.here {font-size:clamp(15px,1.3vw,22px)}
+
+@media (max-width:1020px) and (orientation:landscape) {
+ .real-tour {grid-template-columns:31vw 55vw;column-gap:5vw}
+ .places button {font-size:clamp(14px,1.9vw,18px);gap:10px}
+ .places button>svg:first-child {width:30px}
+ .instructions {font-size:clamp(15px,1.8vw,20px)}
+ #titulo-real {font-size:6.7vw}
+ .label {height:35px;font-size:13px}
+}
+@media (max-aspect-ratio:1/1), (max-width:680px) and (min-height:541px) {
+ #vic-real .scene {background:radial-gradient(ellipse at 60% 51%,#2d4056,#111f30 48%,#060d16 85%)}
+ .real-tour {margin:calc(var(--top) + 77px) 0 max(env(safe-area-inset-bottom),32px);width:min(89vw,50svh,650px);
+   grid-template-columns:100%;grid-template-areas:"intro" "visor" "places";row-gap:clamp(12px,2.4svh,32px)}
+ .real-heading {text-align:center}
+ .real-tour .kicker {justify-content:center;gap:8px;font-size:clamp(11px,3vw,15px);margin-bottom:1.55svh}
+ .real-tour .kicker::before {width:37px}
+ .counter {font-size:1em}
+ #titulo-real {font-size:clamp(41px,min(13.8vw,7.3svh),84px)}
+ .instructions {font-size:clamp(15px,min(4.4vw,2.12svh),24px);margin:1.3svh auto 0;line-height:1.38}
+ .places {max-width:none;align-self:start;margin-top:-1.9svh}
+ .places button {min-height:clamp(48px,6.65svh,74px);font-size:clamp(16px,min(4.4vw,2.23svh),22px);gap:4vw}
+ .places button>svg:first-child {width:clamp(29px,3.8svh,45px)}
+ .place-arrow {margin-right:3px}
+ #visor {--size:44px}
+ .frame {padding:4px}
+ .meta {margin:0 2px}
+ .meta button {font-size:14px}
+ .label {font-size:clamp(12px,3.1vw,16px);padding:0 11px;gap:6px;top:11px;height:33px}
+ .label.real {left:11px}
+ .label.virtual {right:11px}
+ .label::before {content:"";position:absolute;inset:-5px 0}
+ .switch {gap:0}
+ .switch button {min-width:36px}
+ .here {font-size:clamp(13px,3.5vw,19px)}
+}
+@media (orientation:portrait) and (max-height:748px) {
+ .real-tour {margin:86px 0 38px;row-gap:10px;width:min(89vw,46svh)}
+ .real-tour .kicker {margin-bottom:9px}
+ .instructions {margin-top:8px;font-size:15px}
+ .places button {min-height:46px}
+ .places button>svg:first-child {width:26px}
+ .meta button {min-height:39px}
+}
+@media (orientation:landscape) and (max-height:660px) {
+ .real-tour {grid-template-columns:min(32vw,60svh) min(52vw,90svh);margin:70px 0 10px;gap:3.6svh 5vw}
+ #titulo-real {font-size:min(6.7vw,10svh)}
+ .real-tour .kicker {font-size:clamp(10px,2.6svh,14px);gap:7px;margin-bottom:2svh}
+ .real-tour .kicker::before {width:32px}
+ .instructions {font-size:clamp(13px,3.3svh,17px);margin-top:2.6svh}
+ .places {max-width:100%}
+ .places button {min-height:clamp(39px,9svh,58px);gap:9px;font-size:clamp(13px,3.42svh,18px)}
+ .places button>svg:first-child {width:clamp(22px,6svh,36px)}
+ #visor {--size:40px}
+ .frame {padding:4px}
+ .meta {margin-top:2px}
+ .meta button {font-size:13px;min-height:34px}
+ .label {top:9px;font-size:12px;gap:6px;padding:0 10px;height:30px}
+ .label.real {left:9px}
+ .label.virtual {right:9px}
+ #ampliacion #visor {width:min(95vw,calc((99svh - 55px)*var(--fr)))}
+}
+@media (max-width:355px) {
+ .here {font-size:12px}
+ .switch button {min-width:33px}
+ .label {padding:0 9px}
+ .label::before {inset:-3px}
+}
+@media (max-aspect-ratio:9/10) {
+ #ampliacion #visor {width:min(97vw,77svh)}
+ #ampliacion .view {aspect-ratio: .86}
+ #ampliacion .pair[data-view="catedral"] img {object-position:46% center}
+ #ampliacion .label {top:14px}
+}
+@media (max-height:605px) and (orientation:portrait) {
+ .real-tour .kicker {display:none}
+ .real-tour {margin:82px 0 36px;row-gap:8px;width:min(86vw,46svh)}
+ .places button {min-height:43px}
+ #titulo-real {font-size:37px}
+ .instructions {line-height:1.27;margin-top:5px;font-size:14px}
+}
+@media (orientation:landscape) and (max-height:350px) {
+ .real-tour {margin:63px 0 2px;gap:8px 4vw;grid-template-columns:34vw min(51vw,86svh)}
+ .real-tour .kicker {display:none}
+ .places button {min-height:36px}
+ .instructions {margin-top:5px}
+}

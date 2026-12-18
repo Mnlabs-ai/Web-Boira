@@ -15,6 +15,7 @@
   <link rel="preload" href="fuentes/Cormorant500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fuentes/Geist400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="boira.css">
+  <link rel="stylesheet" href="comparador.css">
   <script type="module" src="boira.js"></script>
 </head>
 <body>
@@ -32,7 +33,7 @@
       <a href="#leyenda" data-t="legend">La leyenda</a>
       <a class="on-phone" href="#mapa" data-t="map">El mapa</a>
       <a class="on-phone" href="#vic" data-t="visit">Descubre Vic</a>
-      <a href="#juego" data-t="gameplay">El juego</a>
+      <a href="#vic-real" data-t="gameplay">El juego</a>
       <a href="#proyecto" data-t="made">Cómo se hizo</a>
       <a class="on-phone" href="#plaza">Plaça Major</a>
       <a href="#comercio" data-t="business">Tu negocio</a>
@@ -139,6 +140,66 @@
         </div>
       </div>
     </section>
+    <section id="vic-real" data-length="1.65" aria-labelledby="titulo-real">
+      <div class="scene">
+        <div class="mist" aria-hidden="true"></div>
+        <div class="real-tour">
+          <div class="real-heading">
+            <p class="kicker"><span data-t="gameplay">El juego</span><span class="counter" aria-hidden="true">01 / 03</span></p>
+            <h2 id="titulo-real" data-t="compareVic">Vic en Boira.</h2>
+            <p class="instructions" id="ayuda-comparador" data-t="drag">Arrastra la línea para comparar la ciudad real con el juego.</p>
+          </div>
+          <div class="places" role="group" aria-label="Lugares de Vic" data-a="locations">
+            <button data-place="temple" aria-pressed="true" aria-controls="visor">
+              <svg viewBox="0 0 42 36" aria-hidden="true"><path d="m3 11 18-9 18 9H3ZM6 14h30M5 31h32M3 34h36M9 14v14m3-14v14m6-14v14m6-14v14m6-14v14m3-14v14M7 28h28M17 8h8"/></svg>
+              <span lang="ca">Temple Romà</span><svg class="place-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <button data-place="catedral" data-split="46" aria-pressed="false" aria-controls="visor">
+              <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M5 32V19h2q3-1 3-5V10l11-5 11 5v4q0 4 3 5h2v13M3 33h36M21 5V1m-2 2h4M10 11h22M8 21h26m-21-9v7m16-7v7M9 31v-5q2-3 4 0v5m16 0v-5q2-3 4 0v5m-16 1v-8l4-2 4 2v8M20 32v-6h2v6"/><circle cx="21" cy="16" r="3"/></svg>
+              <span lang="ca">Catedral de Sant Pere</span><svg class="place-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <button data-place="pont" aria-pressed="false" aria-controls="visor">
+              <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 25V14q19-7 38 0v11M2 17q19-7 38 0M3 25a5 8 0 1 1 10 0h2a6 10 0 1 1 12 0h2a5 8 0 1 1 10 0M3 29q3-2 6 0t6 0 6 0 6 0 6 0 6 0M11 33h8m7 0h4"/></svg>
+              <span lang="ca">Pont de Queralt</span><svg class="place-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+          </div>
+          <div id="alojamiento">
+            <div id="visor">
+              <div class="frame">
+                <div class="view">
+                  <div class="boundary" aria-hidden="true">
+                    <div class="handle">
+                      <svg viewBox="0 0 32 24"><path d="m10 5-7 7 7 7m12-14 7 7-7 7"/></svg>
+                    </div>
+                  </div>
+                  <input id="linea" type="range" min="0" max="100" step="1" value="50" aria-label="Comparar la foto y el juego" data-a="slider" aria-describedby="ayuda-comparador">
+                  <button class="label real" data-edge="100" aria-label="Ver la fotografía completa" data-a="allReal" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 1v11H2V8q0-1 1-1z"/><circle cx="12" cy="12.7" r="3.8"/></svg>
+                    <span data-t="photo">Vic real</span>
+                  </button>
+                  <button class="label virtual" data-edge="0" aria-label="Ver la captura completa" data-a="allGame" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6q-4-1-5 4L1 17q0 4 4 1l3-3h8l3 3q4 3 4-1l-2-7q-1-5-5-4Z"/><path d="M6 10.5h4M8 8.5v4m8-1h.1m2-2h.1"/></svg>
+                    <span data-t="game">En el juego</span>
+                  </button>
+                </div>
+              </div>
+              <div class="meta">
+                <div class="switch">
+                  <button data-step="-1" aria-label="Lugar anterior" data-a="prev"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+                  <span class="here" aria-live="polite" lang="ca">Temple Romà</span>
+                  <button data-step="1" aria-label="Lugar siguiente" data-a="next"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+                </div>
+                <button type="button" class="enlarge" aria-haspopup="dialog">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+                  <span data-t="expand">Ampliar</span>
+                </button>
+                <button type="button" class="shrink" aria-label="Cerrar" data-a="close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="juego" data-length="6.9" aria-labelledby="partida">
       <div class="scene">
         <div class="mist" aria-hidden="true"></div>
@@ -210,9 +271,9 @@
           <div class="authors">
             <img data-src="equipo" width="1600" height="900" alt="">
             <dl>
-              <div><dt>Iván</dt><dd data-t="ivan">Dirección, luz y sonido</dd></div>
+              <div><dt>Ivan</dt><dd data-t="ivan">Dirección, luz y sonido</dd></div>
               <div><dt>Cris</dt><dd data-t="cris">Jugabilidad y sistemas</dd></div>
-              <div><dt>Álex</dt><dd data-t="alex">Ciudad y personajes</dd></div>
+              <div><dt>Alex</dt><dd data-t="alex">Ciudad y personajes</dd></div>
             </dl>
           </div>
         </div>
@@ -286,6 +347,7 @@
       </div>
     </section>
   </main>
+  <dialog id="ampliacion" aria-label="Comparación ampliada" data-a="large"></dialog>
   <dialog id="captura" aria-label="Capturas del juego" data-a="screenshots">
     <div class="full-shot"><img alt=""></div>
     <div class="viewer-controls">
