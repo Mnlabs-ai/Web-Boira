@@ -343,10 +343,14 @@
             </a>
           </div>
         </div>
-        <a class="credit" href="creditos.txt" target="_blank" rel="noopener" data-t="sources">Datos y créditos</a>
+        <p class="credit"><a href="creditos.txt" target="_blank" rel="noopener" data-t="sources">Datos y créditos</a><button class="ajustes-cookies" data-t="cookies" hidden>Cookies</button></p>
       </div>
     </section>
   </main>
+  <aside id="cookies" aria-labelledby="cookies-texto" hidden>
+    <p id="cookies-texto" data-t="cookiesText">Usamos Google Analytics para saber cuántas personas visitan la web y qué partes leen. Solo se activa si lo aceptas.</p>
+    <div><button data-cookies="no" data-t="reject">Rechazar</button><button data-cookies="si" data-t="accept">Aceptar</button></div>
+  </aside>
   <dialog id="ampliacion" aria-label="Comparación ampliada" data-a="large"></dialog>
   <dialog id="captura" aria-label="Capturas del juego" data-a="screenshots">
     <div class="full-shot"><img alt=""></div>

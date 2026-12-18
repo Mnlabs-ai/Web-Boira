@@ -1,5 +1,6 @@
 import { cambiar, inicial, traduce as t, urlJuego } from './idiomas.js'
 import { prepareComparison, enterComparison, describeComparison } from './comparador.js'
+import { evento } from './analitica.js'
 
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -12,7 +13,12 @@ function smooth(a, b, x) {
   const u = clamp((x-a)/(b-a))
   return u*u*(3-2*u)
 }
-for (const a of all('.play')) a.href = urlJuego
+for (const a of all('.play')) {
+  a.href = urlJuego
+  const ubicacion = a.closest('header') ? 'cabecera' : a.closest('dialog') ? 'casa_costa' : 'cierre'
+  a.addEventListener('click', () => evento('jugar', {ubicacion}))
+}
+for (const a of all('.contact a')) a.addEventListener('click', () => evento('contacto_comercio', {method: 'email'}))
 cambiar(inicial())
 describeComparison()
 
@@ -40,6 +46,7 @@ document.addEventListener('focusin', e => { if (!e.target.closest('header')) dis
 document.addEventListener('keydown', e => { if (e.key === 'Escape') dismiss(true) })
 for (const button of all('[data-lang]')) button.addEventListener('click', () => {
   cambiar(button.dataset.lang)
+  evento('cambio_idioma', {idioma: button.dataset.lang})
   describeComparison()
   dismiss(true)
   measure()
@@ -106,6 +113,7 @@ document.addEventListener('visibilitychange', () => {
 })
 
 let current = -1
+const vistas = new Set()
 let layer = -1
 let animated = false
 let positions = []
@@ -533,6 +541,8 @@ function update(y) {
     if (chapters[current] === comparison) enterComparison()
     if (chapters[current] === gallery) prepare($('#proyecto'))
     if (audioOn && chapters[current].id === 'leyenda') effect('campana')
+    const seccion = chapters[current].id
+    if (!vistas.has(seccion) && evento('seccion_vista', {seccion})) vistas.add(seccion)
     dismiss()
     updateNavigation()
   }

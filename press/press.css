@@ -1,3 +1,4 @@
+body {position:relative}
 header {width:max-content;max-width:96vw}
 .back-home {font-size:clamp(14px,1.3vw,18px)}
 main {

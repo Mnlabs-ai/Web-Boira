@@ -108,6 +108,10 @@ const idiomas = {
   after: ["Després", "After"],
   distance1: ["1,66 m de fondària al model", "1.66 m deep in the model"],
   distance2: ["4,59 m de fondària al model", "4.59 m deep in the model"],
+  cookiesText: ["Fem servir Google Analytics per saber quantes persones visiten el web i quines parts llegeixen. Només s’activa si ho acceptes.", "We use Google Analytics to see how many people visit the site and which parts they read. It only runs if you accept."],
+  accept: ["Accepta", "Accept"],
+  reject: ["Rebutja", "Reject"],
+  cookies: ["Galetes", "Cookies"],
 }
 
 // Textos que cambian durante el desplazamiento.
