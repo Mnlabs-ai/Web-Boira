@@ -11,6 +11,11 @@ https://commons.wikimedia.org/wiki/File:046_Catedral_de_Sant_Pere_(Vic),_fa%C3%A
 real-pont.jpg · Pont de Queralt, sobre el Mèder (Vic), cara est
 https://commons.wikimedia.org/wiki/File:109_Pont_de_Queralt,_sobre_el_M%C3%A8der_(Vic),_cara_est.jpg
 
+Fotografía de la versión para PC · Krzysztof Golik, vía Wikimedia Commons
+Licencia CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+pc-catedral-real.webp · Fachada de la Catedral de Sant Pere (Vic). Reducida y convertida a WebP. La página la muestra recortada junto al juego. La comparación se comparte con la misma licencia.
+Capturas de la versión para PC (pc-*.webp) · Boira, MnLabs. Algunas están recortadas para quitar los controles de pantalla.
+
 Three.js · Fuentes Unbounded, Geist, Cormorant Garamond e IBM Plex Mono.
 The MIT License
 
