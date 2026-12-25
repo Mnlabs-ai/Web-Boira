@@ -1,0 +1,5 @@
+/* Comparte la cabecera y el título con la página de prensa. */
+main {display:block;background:var(--ink)}
+article {max-width:680px;margin:auto;font-size:clamp(17px,1.2vw,19px);line-height:1.6}
+h2 {font:700 1.12em/1.3 Geist,sans-serif;letter-spacing:-.01em;color:var(--amber);margin:1.9em 0 .4em}
+article a {text-decoration:underline;text-underline-offset:.2em}

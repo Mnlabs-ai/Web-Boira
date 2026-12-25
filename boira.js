@@ -1,6 +1,7 @@
 import { cambiar, inicial, urlJuego } from './idiomas.js'
 import { prepareComparison, enterComparison, describeComparison } from './comparador.js'
 import { evento } from './analitica.js'
+import { describeSubscription } from './novedades.js'
 
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -48,6 +49,7 @@ for (const button of all('[data-lang]')) button.addEventListener('click', () => 
   cambiar(button.dataset.lang)
   evento('cambio_idioma', {idioma: button.dataset.lang})
   describeComparison()
+  describeSubscription()
   dismiss(true)
   measure()
 })
@@ -105,10 +107,10 @@ let ticking = false
 let engine
 let loading = false
 const hint = $('.scroll-hint')
-const steps = all('.steps button')
+const steps = all('#mapa .steps button')
 const places = all('.stops button')
 const stops = [.04,.35,.65,.96]
-const mapLayers = all('.layers > div')
+const mapLayers = all('#mapa .layers > div')
 const posters = all('.atlas img')
 const legend = $('#leyenda')
 const map = $('#mapa')
@@ -121,7 +123,7 @@ let stop = -1
 
 function updateNavigation() {
   const chapter = chapters[current]
-  const section = ({leyenda:'leyenda',mapa:'mapa',vic:'vic','vic-real':'vic-real',juego:'vic-real',proyecto:'proyecto',presentacion:'proyecto',niebla:'proyecto',comercio:'comercio'})[chapter.id]
+  const section = ({leyenda:'leyenda',mapa:'mapa',vic:'vic','vic-real':'vic-real',juego:'vic-real',pc:'pc',novedades:'pc',proyecto:'proyecto',presentacion:'proyecto',niebla:'proyecto',comercio:'comercio'})[chapter.id]
   for (const a of all('#capitulos a')) {
     if (a.hash === '#' + section) a.setAttribute('aria-current','location')
     else a.removeAttribute('aria-current')
@@ -170,6 +172,33 @@ steps.forEach((b,i) => b.addEventListener('click', () => {
 places.forEach((b,i) => b.addEventListener('click', () => {
   if (animated) gotoPoint(tour,stops[i])
   else walk(stops[i])
+}))
+
+// La versión para PC. En la primera captura, el avance cambia la foto real por el juego.
+const pc = $('#pc')
+const pcSteps = all('#pc .steps button')
+const pcCaptions = all('#pc .layers > div')
+const pcShots = all('.pc-shots > *')
+let pcShot = -1
+function selectPC(index) {
+  if (index === pcShot) return
+  pcShot = index
+  pc.dataset.shot = index
+  pcCaptions.forEach((text,i) => {
+    text.setAttribute('aria-hidden', i !== index)
+    pcSteps[i].setAttribute('aria-pressed', i === index)
+    pcShots[i].classList.toggle('on', i === index)
+  })
+}
+function browsePC(p) {
+  pc.style.setProperty('--wipe', smooth(.05,.26,p))
+  // Una banda de margen evita alternar rótulos al frenar justo entre dos capturas.
+  const limits = [.34,.52,.69,.85].map((limit,i) => limit + (pcShot > i ? -.01 : .01))
+  selectPC(limits.filter(limit => p >= limit).length)
+}
+pcSteps.forEach((b,i) => b.addEventListener('click', () => {
+  if (animated) gotoPoint(pc, [.155,.43,.605,.77,.94][i])
+  else selectPC(i)
 }))
 
 // La rueda mueve la galería. Elegir una miniatura sitúa el recorrido en
@@ -363,6 +392,8 @@ function measure() {
     }
     selectLayer(Math.max(0,layer))
     walk(stops[Math.max(0,stop)])
+    selectPC(Math.max(0,pcShot))
+    pc.style.removeProperty('--wipe')
   } else {
     for (const [i,section] of chapters.entries()) section.inert = i !== current
   }
@@ -473,6 +504,7 @@ function update(y) {
     }
     if (chapter === tour && animated) walk(p)
     if (chapter === gallery && animated) browseShots(p)
+    if (chapter === pc && animated) browsePC(p)
     if (chapter.id === 'niebla') style.setProperty('--fog', animated ? .18 + .82*smooth(.05,.81,p) : 1)
   }
   if (render && animated) load3D()

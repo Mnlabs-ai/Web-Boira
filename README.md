@@ -23,8 +23,10 @@ El servidor de [boiravic.cat](https://boiravic.cat/) recoge los cambios de la ra
 | `#vic` | Paseo por el Pont de Queralt, la Catedral de Sant Pere, el Temple Romà y la Plaça Major |
 | `#vic-real` | Comparación de las fotos reales del Temple Romà, la Catedral de Sant Pere y el Pont de Queralt con el juego desde el mismo ángulo |
 | `#juego` | Ocho capturas de la partida. El puente, el duelo con el Capità, la Plaça Major, el mapa, la Llibreria Kritik, la nave de la catedral, el descanso en la torre y Boira en el campanario |
+| `#pc` · `#novedades` | La nueva versión para PC, con «Próximamente», cinco vistas de la ciudad y el alta en la lista de novedades |
 | `#proyecto` · `#presentacion` · `#niebla` | El equipo, la [presentación interactiva de Boira](https://boira-vic.rea-de-traba-8679.chatgpt.site/?v=4.5.1) y el rendimiento en el móvil |
 | `#comercio` · `#jugar` | La Llibreria Kritik, el contacto con Iván, el cierre animado, el juego y MnLabs |
+| `/privacidad/` | Qué se hace con el correo de quien se apunta a las novedades, en los tres idiomas |
 | `/press/` | Ficha de prensa en página independiente y acceso al kit cuando esté disponible |
 
 El botón **Jugar** aparece en la portada bajo la frase de la Candelera, en la cabecera y en el cierre. Los enlaces de juego usan `https://game.boiravic.cat/` o `https://game.boiragame.com/` según el dominio. En local y en direcciones provisionales se usa la primera dirección. La invitación a comercios abre el cliente de correo con el asunto y el mensaje en el idioma seleccionado. El visitante decide si envía el mensaje.
@@ -46,8 +48,21 @@ Para verificar la carga, abre la pestaña Red del navegador con la caché desact
 - `escena.js` comparte un lienzo Three.js entre el puente, la leyenda, el mapa, el paseo y el cierre. El avance y el retroceso controlan la apertura de la niebla. Las tres fases del mapa usan geometría 3D. Si falta WebGL2, el visitante prefiere reducir el movimiento o tiene activado el ahorro de datos, el mapa conserva las tres vistas en imágenes.
 - `comparador.js` y `comparador.css` controlan el visor «Vic en Boira». Cada botón `data-place` identifica una pareja de imágenes en `imagenes/real-*.jpg` e `imagenes/boira-*.webp`. El valor `data-split` fija el punto de partida del deslizador en porcentaje. Las fotos y sus licencias figuran en `creditos.txt`.
 - `vic.js` coloca la cámara en la vista general, en los cuatro lugares y sobre los tejados al anochecer. `modelos/ciudad.bin` contiene la geometría simplificada del casco antiguo. `modelos/rincones.bin` añade el detalle de las cuatro paradas y solo se dibuja el que corresponde al lugar cercano. Ambos se decodifican con meshoptimizer. `modelos/cuello.bin` contiene los vértices del cuello, con sus normales y coordenadas de textura.
-- `analitica.js` carga Google Analytics 4 en la web y en Press. El ID de medición va en la constante `medicion` y es el mismo que en el juego. Mientras esté vacía no se contacta con Google. Eventos propios: `jugar` (con `ubicacion`), `descargar_kit`, `contacto_comercio`, `seccion_vista` (con `seccion`) y `cambio_idioma` (con `idioma`).
+- `pc.css` define `#pc` y `#novedades`. El avance por `#pc` cambia la foto de la catedral por la captura (`--wipe`) y recorre `imagenes/pc-*.webp`. La lógica está en `boira.js`, en `browsePC`.
+- `novedades.js` envía el alta a un formulario de Brevo. Ver «Lista de novedades».
+- `analitica.js` carga Google Analytics 4 en la web y en Press. El ID de medición va en la constante `medicion` y es el mismo que en el juego. Mientras esté vacía no se contacta con Google. Eventos propios: `jugar` (con `ubicacion`), `descargar_kit`, `contacto_comercio`, `seccion_vista` (con `seccion`), `cambio_idioma` (con `idioma`) y `suscripcion` (con `method`, sin el correo).
 - `imagenes/`, `fuentes/` y `sonido/` contienen los medios. `creditos.txt` recoge las fuentes de datos y licencias.
+
+## Lista de novedades
+
+Los correos se guardan en Brevo, no en este repositorio ni en el VPS. Mientras la constante `alta` de `novedades.js` esté vacía, en lugar del formulario sale un botón que abre el correo del visitante. Para activar el formulario:
+
+1. En Brevo, crea una lista «Boira · Novedades» y un formulario de alta incrustado con el campo EMAIL y el campo de consentimiento (OPT_IN), los dos obligatorios. Sin captcha, porque la web usa su propio formulario.
+2. Elige la confirmación doble: solo entra en la lista quien abre el enlace del correo.
+3. En el código HTML que da Brevo, copia la dirección de `action` (`https://XXXX.sibforms.com/serve/XXXX`) en `alta`. Es pública.
+4. Haz un alta de prueba y comprueba que el correo llega y el contacto aparece en la lista. Brevo puede responder que todo ha ido bien aunque falte un campo obligatorio.
+
+Brevo pone el enlace de baja en cada envío. El campo oculto `email_address_check` es su trampa contra robots.
 
 ## Comprobar un cambio
 
