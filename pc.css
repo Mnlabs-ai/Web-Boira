@@ -64,6 +64,7 @@
   #pc .steps {margin-top:1.8svh;gap:2.5%}
   #pc .steps button {font-size:clamp(13px,3.7vw,18px);letter-spacing:-.025em}
   .pc-edge span {top:calc(var(--top) + 76px)}
+  .photo-source {display:none}
   #pc .credit {top:calc(60svh - 15svh);bottom:auto;right:5vw;transform:none}
   #novedades .back {height:56%;top:3%}
   #novedades .shade {background:linear-gradient(#060d1677,transparent 20%,transparent 27%,#060d16e6 44%,var(--ink) 56%)}
