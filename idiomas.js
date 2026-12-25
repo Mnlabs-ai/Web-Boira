@@ -58,7 +58,6 @@ const idiomas = {
   expand: ["Amplia", "Enlarge"],
   previousShot: ["Captura anterior", "Previous screenshot"],
   nextShot: ["Captura següent", "Next screenshot"],
-  pcNav: ["Per a PC", "For PC"],
   pcKicker: ["Nova versió per a PC", "New PC version"],
   soon: ["Properament", "Coming soon"],
   pcSide: ["Al PC", "On PC"],
