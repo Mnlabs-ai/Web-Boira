@@ -50,7 +50,7 @@ Para verificar la carga, abre la pestaña Red del navegador con la caché desact
 - `vic.js` coloca la cámara en la vista general, en los cuatro lugares y sobre los tejados al anochecer. `modelos/ciudad.bin` contiene la geometría simplificada del casco antiguo. `modelos/rincones.bin` añade el detalle de las cuatro paradas y solo se dibuja el que corresponde al lugar cercano. Ambos se decodifican con meshoptimizer. `modelos/cuello.bin` contiene los vértices del cuello, con sus normales y coordenadas de textura.
 - `pc.css` define `#pc` y `#novedades`. El avance por `#pc` cambia la foto de la catedral por la captura (`--wipe`) y recorre `imagenes/pc-*.webp`. La lógica está en `boira.js`, en `browsePC`.
 - `novedades.js` envía el alta a un formulario de Brevo. Ver «Lista de novedades».
-- `analitica.js` carga Google Analytics 4 en la web y en Press. El ID de medición va en la constante `medicion` y es el mismo que en el juego. Mientras esté vacía no se contacta con Google. Eventos propios: `jugar` (con `ubicacion`), `descargar_kit`, `contacto_comercio`, `seccion_vista` (con `seccion`) `cambio_idioma` (con `idioma`) y `suscripcion` (con `method`, sin el correo).
+- `analitica.js` carga Google Analytics 4 en la web y en Press. El ID de medición va en la constante `medicion` y es el mismo que en el juego. Mientras esté vacía no se contacta con Google. Eventos propios: `jugar` (con `ubicacion`), `descargar_kit`, `contacto_comercio`, `seccion_vista` (con `seccion`), `cambio_idioma` (con `idioma`) y `suscripcion` (con `method`, sin el correo).
 - `imagenes/`, `fuentes/` y `sonido/` contienen los medios. `creditos.txt` recoge las fuentes de datos y licencias.
 
 ## Lista de novedades
