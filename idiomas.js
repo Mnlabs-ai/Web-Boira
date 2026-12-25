@@ -73,14 +73,10 @@ const idiomas = {
   pcTab3: ["Pont", "Bridge"],
   pcTab4: ["Temple", "Temple"],
   photoBy: ["Foto:", "Photo:"],
-  news1: ["T’avisem", "Be the first"],
-  news2: ["quan arribi.", "to know."],
-  newsText: ["La prepara el laboratori d’intel·ligència artificial MnLabs.ai. Deixa’ns el teu correu i t’explicarem les novetats i el dia que hi puguis jugar.", "It’s being made by MnLabs.ai, the artificial intelligence lab. Leave us your email and we’ll share the latest news and tell you when you can play it."],
-  emailLabel: ["El teu correu electrònic", "Your email address"],
-  notify: ["Avisa’m", "Notify me"],
-  notifyMail: ["Avisa’m per correu", "Ask us by email"],
-  consent: ["Vull rebre per correu novetats de Boira. Em puc donar de baixa quan vulgui.", "I’d like to receive news about Boira by email. I can unsubscribe at any time."],
-  privacy: ["Política de privacitat", "Privacy policy"],
+  news1: ["Segueix les novetats", "Follow the news"],
+  news2: ["a Instagram.", "on Instagram."],
+  newsText: ["La prepara el laboratori d’intel·ligència artificial MnLabs.ai. Al nostre Instagram anirem explicant les novetats i el dia que hi puguis jugar.", "It’s being made by MnLabs.ai, the artificial intelligence lab. We’ll share the latest news on Instagram and tell you when you can play it."],
+  follow: ["Segueix @mnlabs.ai", "Follow @mnlabs.ai"],
   made: ["Com s’ha fet", "Making of"],
   business: ["El teu negoci", "Your business"],
   lang: ["Idioma", "Language"],
@@ -128,15 +124,10 @@ const idiomas = {
   close: ["Tanca", "Close"],
 }
 
-// Textos dinámicos, en castellano, catalán e inglés: los dos correos y el estado de la suscripción.
+// Asunto y cuerpo del correo para comercios.
 const mensajes = {
   subject: ["Mi negocio en Boira", "El meu negoci a Boira", "My business in Boira"],
   prompt: ["Hola, Iván. Me gustaría que mi negocio formara parte de Boira.", "Hola, Iván. M’agradaria que el meu negoci formés part de Boira.", "Hi Iván, I’d like my business to be part of Boira."],
-  newsSubject: ["Novedades de Boira para PC", "Novetats de Boira per a PC", "Boira for PC news"],
-  newsPrompt: ["Hola. Quiero recibir por correo las novedades de Boira para PC.", "Hola. Vull rebre per correu les novetats de Boira per a PC.", "Hi, I’d like to receive news about Boira for PC by email."],
-  sending: ["Enviando…", "S’està enviant…", "Sending…"],
-  subscribed: ["Ya casi está. Te hemos enviado un correo: abre el enlace para confirmar la suscripción.", "Ja gairebé està. T’hem enviat un correu: obre l’enllaç per confirmar la subscripció.", "Almost there. We’ve sent you an email: open the link to confirm your subscription."],
-  notSent: ["No hemos podido enviarlo. Revisa la conexión y vuelve a intentarlo.", "No ho hem pogut enviar. Revisa la connexió i torna-ho a provar.", "We couldn’t send it. Check your connection and try again."],
 }
 
 const domain = location.hostname.replace(/^www\./, '')
@@ -184,8 +175,6 @@ export function cambiar(locale) {
   const link = 'mailto:ivan@MnLabs.ai?subject=' + encodeURIComponent(traduce('subject')) +
     '&body=' + encodeURIComponent(traduce('prompt') + '\n\n')
   for (const a of document.querySelectorAll('.contact a')) a.href = link
-  document.querySelector('.mail-me').href = 'mailto:ivan@MnLabs.ai?subject=' + encodeURIComponent(traduce('newsSubject')) +
-    '&body=' + encodeURIComponent(traduce('newsPrompt'))
   const lema = traduce('tag1') + ' ' + traduce('tag2')
   document.querySelector('[name="description"]').content = lema + ' ' + traduce('install')
   try { localStorage.setItem(key, idioma) } catch {}

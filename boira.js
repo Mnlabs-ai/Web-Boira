@@ -1,7 +1,6 @@
 import { cambiar, inicial, urlJuego } from './idiomas.js'
 import { prepareComparison, enterComparison, describeComparison } from './comparador.js'
 import { evento } from './analitica.js'
-import { describeSubscription } from './novedades.js'
 
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
@@ -19,6 +18,7 @@ for (const a of all('.play')) {
   const ubicacion = a.closest('header') ? 'cabecera' : a.closest('#inicio') ? 'portada' : 'cierre'
   a.addEventListener('click', () => evento('jugar', {ubicacion}))
 }
+document.querySelector('.follow').addEventListener('click', () => evento('seguir_instagram'))
 for (const a of all('.contact a')) a.addEventListener('click', () => evento('contacto_comercio', {method: 'email'}))
 cambiar(inicial())
 describeComparison()
@@ -49,7 +49,6 @@ for (const button of all('[data-lang]')) button.addEventListener('click', () => 
   cambiar(button.dataset.lang)
   evento('cambio_idioma', {idioma: button.dataset.lang})
   describeComparison()
-  describeSubscription()
   dismiss(true)
   measure()
 })
