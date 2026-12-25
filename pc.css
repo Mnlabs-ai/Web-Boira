@@ -1,4 +1,4 @@
-/* Versión para PC: cuatro capturas a pantalla completa y la lista de novedades. */
+/* Versión para PC: cinco vistas de la ciudad a pantalla completa y la lista de novedades. */
 .pc-tag {font-weight:400;color:#081019;background:var(--amber);padding:.32em .7em;border-radius:99px;letter-spacing:.05em}
 .pc-soon {
   display:flex;width:max-content;max-width:100%;margin:clamp(8px,2.2svh,26px) auto 0;min-height:44px;align-items:center;gap:.7em;
@@ -24,15 +24,17 @@
 }
 .pc-edge span:first-child {right:14px}
 .pc-edge span:last-child {left:14px}
-#pc .shade {background:linear-gradient(90deg,var(--ink) 22%,#060d16e8 33%,#060d1678 47%,transparent 62%),linear-gradient(#060d1699,transparent 23%,transparent 71%,#060d16d9)}
+#pc .shade {background:linear-gradient(90deg,var(--ink) 22%,#060d16e8 32%,#060d1670 43%,transparent 56%),linear-gradient(#060d1699,transparent 23%,transparent 71%,#060d16d9)}
 #pc .copy {width:min(38vw,680px)}
 #pc .kicker span,#novedades .kicker span {white-space:nowrap}
 #pc .layers h2 {font-size:clamp(46px,min(5.5vw,10svh),104px);text-wrap:balance}
 #pc .credit {bottom:calc(var(--foot) + 58px);opacity:0;pointer-events:none;transition:opacity .3s;text-transform:none;letter-spacing:.02em;text-shadow:0 1px 5px #030816}
 #pc[data-shot="0"] .credit {opacity:1;pointer-events:auto}
 .motion #pc:not(.current) .credit {pointer-events:none}
+#pc .steps {gap:3%}
+#pc .steps button::before {content:none}
 /* Novedades */
-#novedades {--focus:58%}
+#novedades {--focus:62%}
 #novedades .mist {opacity:.24}
 #novedades h2 {font-size:clamp(36px,min(4.3vw,7.8svh),80px)}
 #suscripcion {margin-top:clamp(18px,3.4svh,38px);max-width:560px}
@@ -59,8 +61,8 @@
   #pc .copy {width:86%;margin-bottom:max(8.5svh,calc(env(safe-area-inset-bottom) + 48px))}
   #pc .layers h2 {font-size:clamp(36px,min(11.4vw,6svh),72px)}
   #pc .layers p {min-height:5.6em}
-  #pc .steps {margin-top:1.8svh}
-  #pc .steps button::before {content:none}
+  #pc .steps {margin-top:1.8svh;gap:2.5%}
+  #pc .steps button {font-size:clamp(13px,3.7vw,18px);letter-spacing:-.025em}
   .pc-edge span {top:calc(var(--top) + 76px)}
   #pc .credit {top:calc(60svh - 15svh);bottom:auto;right:5vw;transform:none}
   #novedades .back {height:56%;top:3%}

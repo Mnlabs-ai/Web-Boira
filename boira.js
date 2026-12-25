@@ -191,13 +191,13 @@ function selectPC(index) {
   })
 }
 function browsePC(p) {
-  pc.style.setProperty('--wipe', smooth(.06,.32,p))
+  pc.style.setProperty('--wipe', smooth(.05,.26,p))
   // Una banda de margen evita alternar rótulos al frenar justo entre dos capturas.
-  const limits = [.42,.62,.81].map((limit,i) => limit + (pcShot > i ? -.01 : .01))
+  const limits = [.34,.52,.69,.85].map((limit,i) => limit + (pcShot > i ? -.01 : .01))
   selectPC(limits.filter(limit => p >= limit).length)
 }
 pcSteps.forEach((b,i) => b.addEventListener('click', () => {
-  if (animated) gotoPoint(pc, [.19,.52,.715,.93][i])
+  if (animated) gotoPoint(pc, [.155,.43,.605,.77,.94][i])
   else selectPC(i)
 }))
 

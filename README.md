@@ -23,7 +23,7 @@ El servidor de [boiravic.cat](https://boiravic.cat/) recoge los cambios de la ra
 | `#vic` | Paseo por el Pont de Queralt, la Catedral de Sant Pere, el Temple Romà y la Plaça Major |
 | `#vic-real` | Comparación de las fotos reales del Temple Romà, la Catedral de Sant Pere y el Pont de Queralt con el juego desde el mismo ángulo |
 | `#juego` | Ocho capturas de la partida. El puente, el duelo con el Capità, la Plaça Major, el mapa, la Llibreria Kritik, la nave de la catedral, el descanso en la torre y Boira en el campanario |
-| `#pc` · `#novedades` | La nueva versión para PC, con «Próximamente», cuatro capturas y el alta en la lista de novedades |
+| `#pc` · `#novedades` | La nueva versión para PC, con «Próximamente», cinco vistas de la ciudad y el alta en la lista de novedades |
 | `#proyecto` · `#presentacion` · `#niebla` | El equipo, la [presentación interactiva de Boira](https://boira-vic.rea-de-traba-8679.chatgpt.site/?v=4.5.1) y el rendimiento en el móvil |
 | `#comercio` · `#jugar` | La Llibreria Kritik, el contacto con Iván, el cierre animado, el juego y MnLabs |
 | `/privacidad/` | Qué se hace con el correo de quien se apunta a las novedades, en los tres idiomas |
