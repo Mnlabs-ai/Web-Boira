@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080f18">
+  <title>Boira · Jugar</title>
+  <meta name="description" content="Juega gratis a Boira desde tu navegador. La versión para PC está en preparación.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icono-180.png">
+  <link rel="stylesheet" href="../boira.css">
+  <link rel="stylesheet" href="jugar.css">
+  <script type="module" src="jugar.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../" aria-label="Boira"><img src="../boira.svg" width="100" height="37" alt=""></a>
+    <a href="../" class="back-home" data-t="returnHome">Volver a la web</a>
+  </header>
+  <main>
+    <h1 data-t="choose">¿Cómo quieres jugar?</h1>
+    <div class="versions">
+      <article class="version web">
+        <img src="../imagenes/partida-capita.webp" width="1920" height="1080" alt="">
+        <div class="version-copy">
+          <h2 data-t="onWeb">En la web</h2>
+          <p data-t="install">Gratis en tu navegador. Sin instalar nada.</p>
+          <a class="play" data-t="playWeb" href="https://game.boiravic.cat/">Jugar en la web</a>
+        </div>
+      </article>
+      <article class="version pc">
+        <img src="../imagenes/pc-temple.webp" width="1920" height="1080" alt="">
+        <div class="version-copy">
+          <h2 data-t="onPC">En PC</h2>
+          <p data-t="pcVersion">Vic remasterizada con Unreal Engine. Estamos preparando la descarga.</p>
+          <div class="pending">
+            <button class="download" disabled aria-describedby="pronto">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
+              <span data-t="downloadPC">Descargar el juego</span>
+            </button>
+            <span class="soon" id="pronto" data-t="soon">Próximamente</span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="mist" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { inicial, traducirPagina, urlJuego } from '../idiomas.js'
+import { inicial, traducirPagina } from '../idiomas.js'
 import { evento } from '../analitica.js'
 
 // El kit está en el VPS, fuera de este repositorio: /home/boira/descargas/boira-press.zip, que
@@ -9,8 +9,7 @@ const nombreDescarga = 'PressKIT - Boiravic.cat.zip'
 
 traducirPagina(inicial())
 document.title = 'Boira · ' + document.querySelector('h1').textContent
-document.querySelector('.play').href = urlJuego
-document.querySelector('.play').addEventListener('click', () => evento('jugar', {ubicacion: 'prensa'}))
+document.querySelector('.play').addEventListener('click', () => evento('elegir_version', {ubicacion: 'prensa'}))
 fetch(archivo, {method: 'HEAD', cache: 'no-store'})
   .then(respuesta => {
     if (!respuesta.ok) return

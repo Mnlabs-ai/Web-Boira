@@ -16,7 +16,6 @@
   <link rel="preload" href="fuentes/Geist400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="boira.css">
   <link rel="stylesheet" href="comparador.css">
-  <link rel="stylesheet" href="pc.css">
   <script type="module" src="boira.js"></script>
 </head>
 <body>
@@ -24,7 +23,6 @@
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
     <symbol id="email" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-    <symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></symbol>
   </svg>
   <header id="cabecera">
     <a class="brand" href="#inicio" aria-label="Boira"><img src="boira.svg" width="100" height="37" alt=""></a>
@@ -36,7 +34,6 @@
       <a class="on-phone" href="#mapa" data-t="map">El mapa</a>
       <a class="on-phone" href="#vic" data-t="visit">Descubre Vic</a>
       <a href="#vic-real" data-t="gameplay">El juego</a>
-      <a href="#pc" data-t="soon">Próximamente</a>
       <a href="#proyecto" data-t="made">Cómo se hizo</a>
       <a class="on-phone" href="#presentacion" data-t="presentation">Presentación</a>
       <a href="#comercio" data-t="business">Tu negocio</a>
@@ -53,7 +50,7 @@
     <button id="sonido" aria-pressed="false" aria-label="Sonido" data-a="sound">
       <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     </button>
-    <a class="play" data-t="play" href="https://game.boiravic.cat/">Jugar</a>
+    <a class="play" data-t="play" href="jugar/">Jugar</a>
   </header>
   <div class="scroll-hint initial" aria-hidden="true">
     <span class="mouse-label" data-t="keepScrolling">Haz scroll</span>
@@ -77,8 +74,7 @@
           <h1 id="nombre"><img src="logo.svg" class="signature" width="484" height="348" alt="Boira · Vic"></h1>
           <div class="intro-text">
             <p class="motto"><span data-t="tag1">La noche de la Candelera,</span> <span data-t="tag2">en Vic callaron las campanas.</span></p>
-            <a class="play" data-t="play" href="https://game.boiravic.cat/">Jugar</a>
-            <a class="pc-soon" href="#pc"><span data-t="pcKicker">Nueva versión para PC</span> <b data-t="soon">Próximamente</b></a>
+            <a class="play" data-t="play" href="jugar/">Jugar</a>
           </div>
         </div>
       </div>
@@ -268,66 +264,6 @@
         </div>
       </div>
     </section>
-    <section id="pc" data-length="7" aria-label="Nueva versión para PC" data-a="pcKicker">
-      <div class="scene">
-        <div class="pc-shots" aria-hidden="true">
-          <div class="pc-pair">
-            <img data-src="pc-catedral" alt=""><img data-src="pc-catedral-real" alt="">
-            <div class="pc-edge"><span data-t="pcSide">En PC</span><span data-t="photo">Vic real</span></div>
-          </div>
-          <img data-src="pc-major" alt="">
-          <img data-src="pc-pont" alt="">
-          <img data-src="pc-temple" alt="">
-          <img data-src="pc-carrers" alt="">
-        </div>
-        <div class="shade"></div>
-        <div class="copy">
-          <p class="kicker"><span data-t="pcKicker">Nueva versión para PC</span><b class="pc-tag" data-t="soon">Próximamente</b></p>
-          <div class="layers" aria-live="polite">
-            <div aria-hidden="false">
-              <h2 data-t="pcCity">Vic, mucho más real.</h2>
-              <p data-t="pcCityText">Nueva versión remasterizada con Unreal Engine. Compara la catedral de verdad con la que recorrerás en tu PC.</p>
-            </div>
-            <div aria-hidden="true">
-              <h2 data-t="market">La Plaça Major.</h2>
-              <p data-t="pcSquareText">Fachadas, arcos y puestos de mercado bajo un cielo que amenaza lluvia. Reconocerás la plaza en cuanto la pises.</p>
-            </div>
-            <div aria-hidden="true">
-              <h2 lang="ca">Pont de Queralt.</h2>
-              <p data-t="pcBridgeText">La piedra de los arcos, el agua del Mèder y los juncos de la orilla, envueltos en la niebla.</p>
-            </div>
-            <div aria-hidden="true">
-              <h2 lang="ca">Temple Romà.</h2>
-              <p data-t="pcTempleText">Los faroles arden junto a las columnas y la niebla baja por el empedrado. Dan ganas de acercarse, y de no hacerlo.</p>
-            </div>
-            <div aria-hidden="true">
-              <h2 data-t="streets">Las calles.</h2>
-              <p data-t="pcStreetsText">Faroles, balcones y piedra gastada. Cada esquina del casco antiguo gana detalle, también cuando alguien te espera en ella.</p>
-            </div>
-          </div>
-          <div class="steps" role="group" aria-label="Capturas de la versión para PC" data-a="pcShots">
-            <button aria-pressed="true" data-t="pcTab1">Catedral</button>
-            <button aria-pressed="false" data-t="pcTab2">Plaza</button>
-            <button aria-pressed="false" data-t="pcTab3">Puente</button>
-            <button aria-pressed="false" data-t="pcTab4">Templo</button>
-            <button aria-pressed="false" data-t="road">Calles</button>
-          </div>
-        </div>
-        <a class="credit" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><span data-t="photoBy">Foto:</span> Krzysztof Golik<span class="photo-source">, Wikimedia Commons</span>, CC BY-SA 4.0</a>
-      </div>
-    </section>
-    <section id="novedades" data-length="1.6" aria-labelledby="titulo-novedades">
-      <div class="scene">
-        <img class="back" data-src="pc-novedades" alt="">
-        <div class="mist"></div><div class="shade"></div>
-        <div class="copy">
-          <p class="kicker"><span data-t="pcKicker">Nueva versión para PC</span><b class="pc-tag" data-t="soon">Próximamente</b></p>
-          <h2 id="titulo-novedades"><span data-t="news1">Sigue las novedades</span> <em data-t="news2">en Instagram.</em></h2>
-          <p data-t="newsText">La prepara el laboratorio de inteligencia artificial MnLabs.ai. En nuestro Instagram iremos contando las novedades y el día en que puedas jugarla.</p>
-          <a class="write follow" href="https://www.instagram.com/mnlabs.ai/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#instagram"/></svg><span data-t="follow">Sigue a @mnlabs.ai</span></a>
-        </div>
-      </div>
-    </section>
     <section id="proyecto" data-length="1.6" aria-labelledby="equipo">
       <div class="scene">
         <div class="team">
@@ -394,7 +330,7 @@
           <div class="intro-text">
             <h2 class="motto" data-t="ready">La ciudad te espera.</h2>
             <p class="note" data-t="install">Gratis en tu navegador. Sin instalar nada.</p>
-            <a class="play" data-t="play" href="https://game.boiravic.cat/">Jugar</a>
+            <a class="play" data-t="play" href="jugar/">Jugar</a>
             <a class="studio" href="https://mnlabs.ai/" target="_blank" rel="noopener">
               <span data-t="by">Hecho por</span>
               <img data-src="mnlabs" width="1040" height="136" decoding="async" alt="MnLabs">

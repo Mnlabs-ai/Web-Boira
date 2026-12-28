@@ -23,12 +23,12 @@ El servidor de [boiravic.cat](https://boiravic.cat/) recoge los cambios de la ra
 | `#vic` | Paseo por el Pont de Queralt, la Catedral de Sant Pere, el Temple Romà y la Plaça Major |
 | `#vic-real` | Comparación de las fotos reales del Temple Romà, la Catedral de Sant Pere y el Pont de Queralt con el juego desde el mismo ángulo |
 | `#juego` | Ocho capturas de la partida. El puente, el duelo con el Capità, la Plaça Major, el mapa, la Llibreria Kritik, la nave de la catedral, el descanso en la torre y Boira en el campanario |
-| `#pc` · `#novedades` | La nueva versión para PC, con «Próximamente», cinco vistas de la ciudad y el enlace para seguir las novedades en el Instagram de MnLabs |
 | `#proyecto` · `#presentacion` · `#niebla` | El equipo, la [presentación interactiva de Boira](https://boira-vic.rea-de-traba-8679.chatgpt.site/?v=4.5.1) y el rendimiento en el móvil |
 | `#comercio` · `#jugar` | La Llibreria Kritik, el contacto con Iván, el cierre animado, el juego y MnLabs |
+| `/jugar/` | Pantalla para elegir entre jugar en la web y descargar la versión para PC, que aún no está disponible |
 | `/press/` | Ficha de prensa en página independiente y acceso al kit cuando esté disponible |
 
-El botón **Jugar** aparece en la portada bajo la frase de la Candelera, en la cabecera y en el cierre. Los enlaces de juego usan `https://game.boiravic.cat/` o `https://game.boiragame.com/` según el dominio. En local y en direcciones provisionales se usa la primera dirección. La invitación a comercios abre el cliente de correo con el asunto y el mensaje en el idioma seleccionado. El visitante decide si envía el mensaje.
+El botón **Jugar** aparece en la portada bajo la frase de la Candelera, en la cabecera, en el cierre y en Press, y lleva a `/jugar/`. Los antiguos enlaces a `#pc` y `#novedades` también. El botón «Jugar en la web» de esa pantalla usa `https://game.boiravic.cat/` o `https://game.boiragame.com/` según el dominio. En local y en direcciones provisionales se usa la primera dirección. La invitación a comercios abre el cliente de correo con el asunto y el mensaje en el idioma seleccionado. El visitante decide si envía el mensaje.
 
 ## Primera visita
 
@@ -47,8 +47,8 @@ Para verificar la carga, abre la pestaña Red del navegador con la caché desact
 - `escena.js` comparte un lienzo Three.js entre el puente, la leyenda, el mapa, el paseo y el cierre. El avance y el retroceso controlan la apertura de la niebla. Las tres fases del mapa usan geometría 3D. Si falta WebGL2, el visitante prefiere reducir el movimiento o tiene activado el ahorro de datos, el mapa conserva las tres vistas en imágenes.
 - `comparador.js` y `comparador.css` controlan el visor «Vic en Boira». Cada botón `data-place` identifica una pareja de imágenes en `imagenes/real-*.jpg` e `imagenes/boira-*.webp`. El valor `data-split` fija el punto de partida del deslizador en porcentaje. Las fotos y sus licencias figuran en `creditos.txt`.
 - `vic.js` coloca la cámara en la vista general, en los cuatro lugares y sobre los tejados al anochecer. `modelos/ciudad.bin` contiene la geometría simplificada del casco antiguo. `modelos/rincones.bin` añade el detalle de las cuatro paradas y solo se dibuja el que corresponde al lugar cercano. Ambos se decodifican con meshoptimizer. `modelos/cuello.bin` contiene los vértices del cuello, con sus normales y coordenadas de textura.
-- `pc.css` define `#pc` y `#novedades`. El avance por `#pc` cambia la foto de la catedral por la captura (`--wipe`) y recorre `imagenes/pc-*.webp`. La lógica está en `boira.js`, en `browsePC`.
-- `analitica.js` carga Google Analytics 4 en la web y en Press. El ID de medición va en la constante `medicion` y es el mismo que en el juego. Mientras esté vacía no se contacta con Google. Eventos propios: `jugar` (con `ubicacion`), `descargar_kit`, `contacto_comercio`, `seccion_vista` (con `seccion`), `cambio_idioma` (con `idioma`) y `seguir_instagram`.
+- `jugar/` contiene la pantalla de elección. Cuando exista la descarga para PC, sustituye en `jugar/index.html` el botón desactivado `.download` por un enlace al archivo y retira la etiqueta «Próximamente».
+- `analitica.js` carga Google Analytics 4 en la web y en Press. El ID de medición va en la constante `medicion` y es el mismo que en el juego. Mientras esté vacía no se contacta con Google. Eventos propios: `elegir_version` (al pulsar Jugar, con `ubicacion`), `jugar` (al entrar en el juego web), `descargar_kit`, `contacto_comercio`, `seccion_vista` (con `seccion`) y `cambio_idioma` (con `idioma`).
 - `imagenes/`, `fuentes/` y `sonido/` contienen los medios. `creditos.txt` recoge las fuentes de datos y licencias.
 
 ## Comprobar un cambio
