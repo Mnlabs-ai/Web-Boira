@@ -22,7 +22,7 @@ El servidor de [boiravic.cat](https://boiravic.cat/) recoge los cambios de la ra
 | `#mapa` | Calles de OpenStreetMap, edificios del Catastro sobre el relieve del ICGC y acabado de Vic |
 | `#vic` | Paseo por el Pont de Queralt, la Catedral de Sant Pere, el Temple Romà y la Plaça Major |
 | `#vic-real` | Comparación de las fotos reales del Temple Romà, la Catedral de Sant Pere y el Pont de Queralt con el juego desde el mismo ángulo |
-| `#juego` | Ocho capturas de la partida. El puente, el duelo con el Capità, la Plaça Major, el mapa, la Llibreria Kritik, la nave de la catedral, el descanso en la torre y Boira en el campanario |
+| `#juego` | Ocho capturas de la partida. El puente, el duelo con el Capità, la Plaça Major, el mapa, Ca la Teresona, la Llibreria Kritik, la nave de la catedral y Boira en el campanario |
 | `#proyecto` · `#presentacion` · `#niebla` | El equipo, la [presentación interactiva de Boira](https://boira-vic.rea-de-traba-8679.chatgpt.site/?v=4.5.1) y el rendimiento en el móvil |
 | `#comercio` · `#jugar` | La Llibreria Kritik, el contacto con Iván, el cierre animado, el juego, MnLabs y su Instagram |
 | `/jugar/` | Pantalla para elegir entre jugar en la web y descargar la versión para PC, que aún no está disponible |
@@ -34,7 +34,7 @@ El botón **Jugar** aparece en la portada bajo la frase de la Candelera, en la c
 
 La imagen del puente, los textos y la cabecera se muestran antes de iniciar WebGL2. El gesto de desplazamiento se oculta al bajar. Tras siete segundos de pausa reaparece con una indicación para ratón o pantalla táctil. Permanece oculto al abrir menús o diálogos y en el cierre.
 
-La leyenda y el mapa se preparan durante el recorrido. Los modelos del río se descargan con la ciudad. El menú «El juego» lleva a `#vic-real`. Al acercarse, el comparador carga la foto y la captura del templo. Los otros dos pares se descargan al elegir cada lugar. A continuación, la galería carga las ocho miniaturas de `imagenes/mini-*.webp` y la captura seleccionada de `imagenes/partida-*.webp` en 1920 × 1080. También anticipa las capturas contiguas si el navegador permite usar datos. El visor reutiliza las imágenes grandes. La clave `data-shot` identifica cada pareja de archivos. La sección de la presentación reutiliza la imagen de Vic del mapa. La presentación solo se carga al abrir el enlace en otra pestaña.
+La leyenda y el mapa se preparan durante el recorrido. Los modelos del río se descargan con la ciudad. El menú «El juego» lleva a `#vic-real`. Al acercarse, el comparador carga la foto y la captura del templo. Los otros dos pares se descargan al elegir cada lugar. A continuación, la galería carga las ocho miniaturas de `imagenes/mini-*.webp` y la captura seleccionada de `imagenes/partida-*.webp` en 2560 × 1440. También anticipa las capturas contiguas si el navegador permite usar datos. El visor reutiliza las imágenes grandes. La clave `data-shot` identifica cada pareja de archivos. La sección de la presentación reutiliza la imagen de Vic del mapa. La presentación solo se carga al abrir el enlace en otra pestaña.
 
 Para verificar la carga, abre la pestaña Red del navegador con la caché desactivada, recarga la raíz sin ancla y espera en el puente hasta que el personaje se mueva. Comprueba que aún no se han solicitado la galería, el sonido, la víbria, la ciudad ni los modelos de las orillas. Con ahorro de datos o movimiento reducido tampoco se deben descargar los modelos de portada.
 

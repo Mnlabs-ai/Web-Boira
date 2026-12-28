@@ -184,8 +184,8 @@ const shots = thumbs.map(button => {
   preview.dataset.src = 'mini-' + button.dataset.shot
   button.append(preview)
   const img = preview.cloneNode()
-  img.width = 1920
-  img.height = 1080
+  img.width = 2560
+  img.height = 1440
   $('.screen').append(img)
   return img
 })
@@ -196,7 +196,7 @@ const zoom = $('#captura .zoom')
 let selected = -1
 
 // Las ocho miniaturas dan una vista inmediata. Solo la captura elegida y
-// sus vecinas se sustituyen por la versión Full HD durante el recorrido.
+// sus vecinas se sustituyen por la versión grande durante el recorrido.
 function loadShot(i) {
   const img = shots[i]
   if (!img || img.dataset.full) return
