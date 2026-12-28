@@ -251,6 +251,12 @@ dd {margin:.44em auto 0;font-size:clamp(15px,min(1.4vw,2.55svh),24px);color:#f7e
   letter-spacing:-.037em;text-wrap:balance
 }
 .shot-copy p {font-size:clamp(17px,min(1.39vw,2.77svh),25px);line-height:1.45;letter-spacing:-.012em;margin-top:3svh;color:#eee8df;max-width:33ch}
+.watch {
+  display:flex;align-items:center;gap:.65em;width:max-content;max-width:100%;min-height:2.7em;margin-top:clamp(18px,3.6svh,44px);padding:0 1.3em;
+  border:1px solid var(--line);border-radius:99px;background:var(--glass);font-size:clamp(16px,1.15vw,20px)
+}
+.watch svg {color:var(--amber);width:1.4em;height:1.4em}
+.watch:hover {border-color:var(--amber)}
 .shot-copy>div {transition:opacity .19s .11s}
 .shot-copy>div[aria-hidden=true] {transition:opacity .11s}
 .screen img {transition:opacity .32s ease}
@@ -303,6 +309,7 @@ dd {margin:.44em auto 0;font-size:clamp(15px,min(1.4vw,2.55svh),24px);color:#f7e
   .gameplay .story {display:contents}
   .gameplay .kicker {grid-row:1;margin:0}
   .shot-copy {grid-row:3}
+  .watch {grid-row:4;margin:0;font-size:clamp(15px,4vw,19px)}
   .shot-copy h2 {font-size:clamp(35px,min(12vw,6.6svh),80px)}
   .shot-copy p {font-size:clamp(16px,min(4.5vw,2.44svh),23px);margin-top:1.65svh;max-width:38ch;line-height:1.39}
   .thumbnails button {flex-basis:clamp(62px,17vw,104px)}
@@ -318,6 +325,7 @@ dd {margin:.44em auto 0;font-size:clamp(15px,min(1.4vw,2.55svh),24px);color:#f7e
   .shot-copy p {font-size:clamp(13px,3.55svh,16px);line-height:1.3;margin-top:2.4svh}
   #juego .kicker {display:flex;font-size:11px;margin-bottom:2svh}
   .shot-controls {margin-top:9px}
+  .watch {margin-top:2.6svh;font-size:14px}
   .thumbnails button {flex-basis:clamp(48px,13svh,68px)}
   .expand {min-height:38px;font-size:13px}
 }

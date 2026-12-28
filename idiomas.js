@@ -56,6 +56,7 @@ const idiomas = {
   teresonaShot: ["Ca la Teresona", "Ca la Teresona"],
   bossShot: ["La Boira al campanar", "Boira at the belfry"],
   expand: ["Amplia", "Enlarge"],
+  watch: ["Veure gameplay a PC", "Watch PC gameplay"],
   previousShot: ["Captura anterior", "Previous screenshot"],
   nextShot: ["Captura següent", "Next screenshot"],
   soon: ["Properament", "Coming soon"],
