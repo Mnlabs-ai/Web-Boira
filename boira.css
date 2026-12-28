@@ -220,6 +220,11 @@ dd {margin:.44em auto 0;font-size:clamp(15px,min(1.4vw,2.55svh),24px);color:#f7e
 .studio:hover svg {transform:translate(2px,-2px) rotate(-135deg)}
 .follow {display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;min-height:44px;margin:0 auto;font-size:clamp(15px,1.15vw,19px);color:#f4e7d0}
 .follow svg {color:var(--amber)}
+/* La firma baja hacia el pie sin mover el logotipo ni el botón. */
+@media(min-aspect-ratio:9/10) and (min-height:661px) {
+  #jugar .studio {margin-top:12svh}
+  #jugar .follow {margin-bottom:-8.2svh}
+}
 #jugar .motto {font-size:clamp(32px,min(3.65vw,6.2svh),68px)}
 #jugar .note {margin-top:2svh}
 .intro .play {width:max-content;margin:3.7svh auto 0;font-size:clamp(21px,1.69vw,30px)}
@@ -374,7 +379,7 @@ dialog::backdrop {background:#020811db;backdrop-filter:blur(10px)}
   #inicio .play {margin-top:2.5svh}
   #jugar .play {margin-top:2.1svh;font-size:20px}
   #jugar .copy {padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 5.2svh)}
-  .studio {margin-top:2.6svh}
+  .studio {margin-top:7svh}
   .credit {width:max-content;right:50%;transform:translateX(50%)}
   .presentation-link,.contact {margin-top:3.1svh}
   #mapa .copy {margin-bottom:max(9svh,env(safe-area-inset-bottom))}
