@@ -107,6 +107,7 @@ const idiomas = {
   write: ["Escriu a l’Iván", "Email Iván"],
   ready: ["La ciutat t’espera.", "The city awaits."],
   install: ["De franc al navegador. Sense instal·lar res.", "Free in your browser. No download needed."],
+  follow: ["Segueix-nos a Instagram", "Follow us on Instagram"],
   by: ["Fet per", "Made by"],
   sound: ["So", "Sound"],
   close: ["Tanca", "Close"],

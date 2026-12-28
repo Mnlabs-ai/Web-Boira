@@ -24,7 +24,7 @@ El servidor de [boiravic.cat](https://boiravic.cat/) recoge los cambios de la ra
 | `#vic-real` | Comparación de las fotos reales del Temple Romà, la Catedral de Sant Pere y el Pont de Queralt con el juego desde el mismo ángulo |
 | `#juego` | Ocho capturas de la partida. El puente, el duelo con el Capità, la Plaça Major, el mapa, la Llibreria Kritik, la nave de la catedral, el descanso en la torre y Boira en el campanario |
 | `#proyecto` · `#presentacion` · `#niebla` | El equipo, la [presentación interactiva de Boira](https://boira-vic.rea-de-traba-8679.chatgpt.site/?v=4.5.1) y el rendimiento en el móvil |
-| `#comercio` · `#jugar` | La Llibreria Kritik, el contacto con Iván, el cierre animado, el juego y MnLabs |
+| `#comercio` · `#jugar` | La Llibreria Kritik, el contacto con Iván, el cierre animado, el juego, MnLabs y su Instagram |
 | `/jugar/` | Pantalla para elegir entre jugar en la web y descargar la versión para PC, que aún no está disponible |
 | `/press/` | Ficha de prensa en página independiente y acceso al kit cuando esté disponible |
 
@@ -48,7 +48,7 @@ Para verificar la carga, abre la pestaña Red del navegador con la caché desact
 - `comparador.js` y `comparador.css` controlan el visor «Vic en Boira». Cada botón `data-place` identifica una pareja de imágenes en `imagenes/real-*.jpg` e `imagenes/boira-*.webp`. El valor `data-split` fija el punto de partida del deslizador en porcentaje. Las fotos y sus licencias figuran en `creditos.txt`.
 - `vic.js` coloca la cámara en la vista general, en los cuatro lugares y sobre los tejados al anochecer. `modelos/ciudad.bin` contiene la geometría simplificada del casco antiguo. `modelos/rincones.bin` añade el detalle de las cuatro paradas y solo se dibuja el que corresponde al lugar cercano. Ambos se decodifican con meshoptimizer. `modelos/cuello.bin` contiene los vértices del cuello, con sus normales y coordenadas de textura.
 - `jugar/` contiene la pantalla de elección. Cuando exista la descarga para PC, sustituye en `jugar/index.html` el botón desactivado `.download` por un enlace al archivo y retira la etiqueta «Próximamente».
-- `analitica.js` carga Google Analytics 4 en la web y en Press. El ID de medición va en la constante `medicion` y es el mismo que en el juego. Mientras esté vacía no se contacta con Google. Eventos propios: `elegir_version` (al pulsar Jugar, con `ubicacion`), `jugar` (al entrar en el juego web), `descargar_kit`, `contacto_comercio`, `seccion_vista` (con `seccion`) y `cambio_idioma` (con `idioma`).
+- `analitica.js` carga Google Analytics 4 en la web y en Press. El ID de medición va en la constante `medicion` y es el mismo que en el juego. Mientras esté vacía no se contacta con Google. Eventos propios: `elegir_version` (al pulsar Jugar, con `ubicacion`), `jugar` (al entrar en el juego web), `descargar_kit`, `contacto_comercio`, `seccion_vista` (con `seccion`), `cambio_idioma` (con `idioma`) y `seguir_instagram`.
 - `imagenes/`, `fuentes/` y `sonido/` contienen los medios. `creditos.txt` recoge las fuentes de datos y licencias.
 
 ## Comprobar un cambio
