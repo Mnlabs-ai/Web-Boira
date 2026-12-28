@@ -507,7 +507,6 @@ measure()
 // Conserva los enlaces a secciones anteriores del recorrido.
 if (location.hash === '#esquila') history.replaceState(null,'','#mapa')
 if (location.hash === '#plaza') history.replaceState(null,'','#presentacion')
-if (['#pc','#novedades'].includes(location.hash)) location.replace('jugar/')
 if (location.hash) {
   document.getElementById(location.hash.slice(1))?.scrollIntoView()
   displayY = Math.max(0,scrollY)

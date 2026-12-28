@@ -28,7 +28,7 @@ El servidor de [boiravic.cat](https://boiravic.cat/) recoge los cambios de la ra
 | `/jugar/` | Pantalla para elegir entre jugar en la web y descargar la versión para PC, que aún no está disponible |
 | `/press/` | Ficha de prensa en página independiente y acceso al kit cuando esté disponible |
 
-El botón **Jugar** aparece en la portada bajo la frase de la Candelera, en la cabecera, en el cierre y en Press, y lleva a `/jugar/`. Los antiguos enlaces a `#pc` y `#novedades` también. El botón «Jugar en la web» de esa pantalla usa `https://game.boiravic.cat/` o `https://game.boiragame.com/` según el dominio. En local y en direcciones provisionales se usa la primera dirección. La invitación a comercios abre el cliente de correo con el asunto y el mensaje en el idioma seleccionado. El visitante decide si envía el mensaje.
+El botón **Jugar** aparece en la portada bajo la frase de la Candelera, en la cabecera, en el cierre y en Press, y lleva a `/jugar/`. El botón «Jugar en la web» de esa pantalla usa `https://game.boiravic.cat/` o `https://game.boiragame.com/` según el dominio. En local y en direcciones provisionales se usa la primera dirección. La invitación a comercios abre el cliente de correo con el asunto y el mensaje en el idioma seleccionado. El visitante decide si envía el mensaje.
 
 ## Primera visita
 
