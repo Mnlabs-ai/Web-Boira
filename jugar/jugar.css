@@ -1,0 +1,52 @@
+/* Elección de versión: dos vistas de Vic a pantalla completa que se funden en el centro. */
+header {width:max-content;max-width:96vw;padding-right:24px}
+.back-home {font-size:clamp(14px,1.3vw,18px)}
+main {position:relative;isolation:isolate;min-height:100svh;display:grid;overflow:hidden}
+h1 {
+  position:absolute;z-index:3;top:calc(var(--top) + 96px);left:5vw;right:5vw;text-align:center;pointer-events:none;
+  font:italic 500 clamp(40px,min(5.4vw,9.4svh),100px)/1 Cormorant,Georgia,serif;letter-spacing:-.035em;text-shadow:0 2px 16px #030816cc;text-wrap:balance
+}
+.versions {display:grid;grid-template-columns:1fr 1fr}
+.version {position:relative;display:flex;align-items:end;justify-content:center;min-width:0;overflow:hidden;padding:calc(var(--top) + 210px) 4vw max(9svh,48px)}
+.version>img {position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--focus) center;transition:transform 1.1s var(--ease)}
+.version::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#060d16d9,#060d1666 32%,transparent 48%,#060d16c7 72%,var(--ink) 98%)}
+.web {--focus:37%}
+.pc {--focus:49%;border-left:1px solid var(--line)}
+.pc>img {filter:saturate(.7) brightness(.95)}
+.version-copy {width:100%;max-width:560px;text-align:center}
+.version h2 {font-size:clamp(28px,min(3.1vw,6svh),58px)}
+.version p {margin:clamp(10px,1.8svh,20px) auto 0;max-width:36ch;font-size:clamp(16px,min(1.3vw,2.6svh),22px);color:#f5eee7;text-wrap:balance}
+@media(min-aspect-ratio:9/10) {.version p {min-height:2.9em}}
+.version .play,.pending {margin-top:clamp(18px,3.4svh,38px)}
+.version .play {width:max-content;max-width:100%;margin-inline:auto;font-size:clamp(19px,1.55vw,27px)}
+/* Toda la vista de la web lleva al juego. */
+.web .play:hover,.web .play:active {transform:none}
+.web .play::after {content:"";position:absolute;inset:0}
+.pending {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px}
+.download {
+  display:flex;align-items:center;gap:.68em;min-height:2.62em;padding:0 1.48em;border:1px solid var(--line);border-radius:99px;
+  background:var(--glass);color:#e4dccf;font-size:clamp(19px,1.55vw,27px);font-weight:700;letter-spacing:-.02em;line-height:1;cursor:not-allowed
+}
+.download:hover {color:#e4dccf}
+.soon {color:var(--amber);font:400 clamp(13px,1vw,16px)/1.3 Mono,monospace;text-transform:uppercase;letter-spacing:.09em}
+main>.mist {z-index:1;opacity:.22}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .web:hover>img {transform:scale(1.045)}
+}
+@media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:9/10) {
+  h1 {position:relative;inset:auto;padding:calc(var(--top) + 84px) 6vw 22px;font-size:clamp(34px,min(10vw,6svh),72px)}
+  main {grid-template-rows:auto 1fr}
+  .versions {grid-template:1fr 1fr/1fr}
+  .version {padding:clamp(70px,13svh,170px) 6vw max(3.4svh,22px)}
+  .version::before {background:linear-gradient(var(--ink),transparent 22%,#060d1666 42%,#060d16e6 74%,var(--ink))}
+  .version>img {object-position:var(--focus) 40%}
+  .pc {border-left:0;padding-bottom:max(4svh,calc(env(safe-area-inset-bottom) + 20px))}
+}
+@media(orientation:landscape) and (max-height:660px) {
+  h1 {top:calc(var(--top) + 68px);font-size:clamp(28px,9svh,54px)}
+  .version {padding:calc(var(--top) + 122px) 3vw 22px}
+  .version h2 {font-size:clamp(22px,6svh,34px)}
+  .version p {font-size:15px;margin-top:6px}
+  .version .play,.pending {margin-top:12px}
+  .version .play,.download {font-size:17px}
+}
