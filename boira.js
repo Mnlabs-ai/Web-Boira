@@ -18,7 +18,7 @@ for (const a of all('.play')) {
   a.addEventListener('click', () => evento('elegir_version', {ubicacion}))
 }
 for (const a of all('.contact a')) a.addEventListener('click', () => evento('contacto_comercio', {method: 'email'}))
-$('.watch').addEventListener('click', () => evento('ver_gameplay'))
+$('.watch').addEventListener('click', () => evento('ver_gameplay', {ubicacion: 'juego'}))
 $('.follow').addEventListener('click', () => evento('seguir_instagram'))
 cambiar(inicial())
 describeComparison()
