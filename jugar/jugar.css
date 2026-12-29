@@ -28,6 +28,10 @@ h1 {
   background:var(--glass);color:#e4dccf;font-size:clamp(19px,1.55vw,27px);font-weight:700;letter-spacing:-.02em;line-height:1;cursor:not-allowed
 }
 .download:hover {color:#e4dccf}
+/* Con el instalador ya en el servidor, el botón es un enlace de descarga. */
+a.download {cursor:pointer;width:max-content;text-decoration:none}
+a.download:hover {border-color:var(--amber);color:#fff}
+.sin-firma {max-width:34em;margin:14px auto 0;color:#b9b0a3;font-size:clamp(13px,.95vw,15px);line-height:1.4;text-align:center}
 .soon {color:var(--amber);font:400 clamp(13px,1vw,16px)/1.3 Mono,monospace;text-transform:uppercase;letter-spacing:.09em}
 main>.mist {z-index:1;opacity:.22}
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {

@@ -33,13 +33,19 @@
         <div class="version-copy">
           <h2 data-t="onPC">En PC</h2>
           <p data-t="pcVersion">Vic remasterizada con Unreal Engine. Estamos preparando la descarga.</p>
+          <p data-t="pcReady" hidden>Vic remasterizada con Unreal Engine. Versión beta para Windows.</p>
           <div class="pending">
             <button class="download" disabled aria-describedby="pronto">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
               <span data-t="downloadPC">Descargar el juego</span>
             </button>
+            <a class="download disponible" hidden download aria-describedby="sin-firma">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>
+              <span data-t="downloadPC">Descargar el juego</span>
+            </a>
             <span class="soon" id="pronto" data-t="soon">Próximamente</span>
           </div>
+          <p class="sin-firma" id="sin-firma" hidden data-t="pcUnsigned">Aún sin firma digital: algunos ordenadores con Windows 11 la bloquean. Si te pasa, juega en la web.</p>
         </div>
       </article>
     </div>

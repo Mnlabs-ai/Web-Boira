@@ -70,6 +70,8 @@ const idiomas = {
   playWeb: ["Jugar al web", "Play on the web"],
   downloadPC: ["Descarregar el joc", "Download the game"],
   pcVersion: ["Vic remasteritzada amb Unreal Engine. Estem preparant la descàrrega.", "Vic remastered with Unreal Engine. We’re getting the download ready."],
+  pcReady: ["Vic remasteritzada amb Unreal Engine. Versió beta per a Windows.", "Vic remastered with Unreal Engine. Beta version for Windows."],
+  pcUnsigned: ["Encara sense signatura digital: alguns ordinadors amb Windows 11 la bloquegen. Si et passa, juga al web.", "Not digitally signed yet: some Windows 11 computers block it. If that happens, play on the web."],
   tag1: ["La nit de la Candelera,", "On the night of Candlemas,"],
   tag2: ["a Vic van callar les campanes.", "the bells of Vic fell silent."],
   mist1: ["La boira", "The mist"],
