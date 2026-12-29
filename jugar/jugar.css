@@ -6,8 +6,9 @@ h1 {
   position:absolute;z-index:3;top:calc(var(--top) + 96px);left:5vw;right:5vw;text-align:center;pointer-events:none;
   font:italic 500 clamp(40px,min(5.4vw,9.4svh),100px)/1 Cormorant,Georgia,serif;letter-spacing:-.035em;text-shadow:0 2px 16px #030816cc;text-wrap:balance
 }
-.versions {display:grid;grid-template-columns:1fr 1fr}
-.version {position:relative;display:flex;align-items:end;justify-content:center;min-width:0;overflow:hidden;padding:calc(var(--top) + 210px) 4vw max(9svh,48px)}
+/* Las dos filas son comunes: los botones quedan a la misma altura aunque el PC lleve más contenido debajo. */
+.versions {display:grid;grid-template:1fr auto/1fr 1fr}
+.version {position:relative;display:grid;grid-row:1/3;grid-template-rows:subgrid;align-items:end;justify-items:center;min-width:0;overflow:hidden;padding:calc(var(--top) + 210px) 4vw max(9svh,48px)}
 .version>img {position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:var(--focus) center;transition:transform 1.1s var(--ease)}
 .version::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#060d16d9,#060d1666 32%,transparent 48%,#060d16c7 72%,var(--ink) 98%)}
 .web {--focus:37%}
@@ -31,6 +32,8 @@ h1 {
 /* Con el instalador ya en el servidor, el botón es un enlace de descarga. */
 a.download {cursor:pointer;width:max-content;text-decoration:none}
 a.download:hover {border-color:var(--amber);color:#fff}
+.version-extra {width:100%;max-width:560px}
+.version-extra .watch {margin:clamp(12px,2svh,22px) auto 0;font-size:clamp(15px,1.1vw,19px)}
 .sin-firma {max-width:34em;margin:14px auto 0;color:#b9b0a3;font-size:clamp(13px,.95vw,15px);line-height:1.4;text-align:center}
 .soon {color:var(--amber);font:400 clamp(13px,1vw,16px)/1.3 Mono,monospace;text-transform:uppercase;letter-spacing:.09em}
 main>.mist {z-index:1;opacity:.22}
@@ -41,7 +44,7 @@ main>.mist {z-index:1;opacity:.22}
   h1 {position:relative;inset:auto;padding:calc(var(--top) + 84px) 6vw 22px;font-size:clamp(34px,min(10vw,6svh),72px)}
   main {grid-template-rows:auto 1fr}
   .versions {grid-template:1fr 1fr/1fr}
-  .version {padding:clamp(70px,13svh,170px) 6vw max(3.4svh,22px)}
+  .version {grid-row:auto;grid-template-rows:1fr auto;padding:clamp(70px,13svh,170px) 6vw max(3.4svh,22px)}
   .version::before {background:linear-gradient(var(--ink),transparent 22%,#060d1666 42%,#060d16e6 74%,var(--ink))}
   .version>img {object-position:var(--focus) 40%}
   .pc {border-left:0;padding-bottom:max(4svh,calc(env(safe-area-inset-bottom) + 20px))}
@@ -53,4 +56,5 @@ main>.mist {z-index:1;opacity:.22}
   .version p {font-size:15px;margin-top:6px}
   .version .play,.pending {margin-top:12px}
   .version .play,.download {font-size:17px}
+  .version-extra .watch {margin-top:8px;min-height:36px;font-size:14px}
 }

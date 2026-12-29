@@ -6,6 +6,7 @@ const play = document.querySelector('.play')
 document.title = 'Boira · ' + document.querySelector('h1').textContent
 play.href = urlJuego
 play.addEventListener('click', () => evento('jugar', {ubicacion: 'pantalla_jugar'}))
+document.querySelector('.watch').addEventListener('click', () => evento('ver_gameplay', {ubicacion: 'pantalla_jugar'}))
 
 // El instalador para Windows está en el VPS, fuera de este repositorio:
 // /home/boira/descargas/InstalarBoira.exe, que el servidor sirve en /descargas/ (ver README.md).
